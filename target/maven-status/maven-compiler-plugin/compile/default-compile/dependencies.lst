@@ -1,0 +1,8 @@
+classpath:C:\Users\ZYREX\.m2\repository\org\openjfx\javafx-controls\27.0.1.1\javafx-controls-27.0.1.1.jar	306:1796454544471
+classpath:C:\Users\ZYREX\.m2\repository\org\openjfx\javafx-graphics\27.0.1.1\javafx-graphics-27.0.1.1.jar	306:1796454544622
+classpath:C:\Users\ZYREX\.m2\repository\org\openjfx\javafx-base\27.0.1.1\javafx-base-27.0.1.1.jar	302:1796454544651
+classpath:C:\Users\ZYREX\.m2\repository\com\mysql\mysql-connector-j\26.10.0\mysql-connector-j-26.10.0.jar	2618793:1793964254218
+classpath:C:\Users\ZYREX\.m2\repository\com\google\protobuf\protobuf-java\4.36.1\protobuf-java-4.36.1.jar	1795060:1793964255106
+modulepath:C:\Users\ZYREX\.m2\repository\org\openjfx\javafx-controls\27.0.1.1\javafx-controls-27.0.1.1-win.jar	2639751:1796454545429
+modulepath:C:\Users\ZYREX\.m2\repository\org\openjfx\javafx-graphics\27.0.1.1\javafx-graphics-27.0.1.1-win.jar	6233738:1796454545825
+modulepath:C:\Users\ZYREX\.m2\repository\org\openjfx\javafx-base\27.0.1.1\javafx-base-27.0.1.1-win.jar	752539:1796454545029
