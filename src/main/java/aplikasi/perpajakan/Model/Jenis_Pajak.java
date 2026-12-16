@@ -60,7 +60,7 @@ public class Jenis_Pajak {
 
     public void setStatusAktif(byte status_aktif) {
         if (status_aktif != 0 && status_aktif != 1) {
-            throw new IllegalArgumentException("Statatus Aktif Hanya Boleh 0 Atau 1!");
+            throw new IllegalArgumentException("Status Aktif Hanya Boleh 0 Atau 1!");
         }
 
         this.status_aktif = status_aktif;

@@ -15,7 +15,15 @@ public class Wajib_Pajak {
 
     public Wajib_Pajak(String npwp_nik, String nama_wp, String jenis_wp, String nama_penanggung_jawab, String alamat,
             String no_telepon, String email, byte status_aktif, Timestamp tanggal_buat) {
-
+        setNpwpNik(npwp_nik);
+        setNamaWp(nama_wp);
+        setJenisWp(jenis_wp);
+        setNamaPenanggungJawab(nama_penanggung_jawab);
+        setAlamat(alamat);
+        setNoTelepon(no_telepon);
+        setEmail(email);
+        setStatusAktif(status_aktif);
+        setTanggalBuat(tanggal_buat);
     }
 
     public String getNpwpNik() {
@@ -38,7 +46,7 @@ public class Wajib_Pajak {
         return alamat;
     }
 
-    public String getNotelepon() {
+    public String getNoTelepon() {
         return no_telepon;
     }
 
@@ -63,8 +71,8 @@ public class Wajib_Pajak {
     }
 
     public void setNamaWp(String nama_wp) {
-        if (nama_wp == null || nama_wp.isBlank() || nama_wp.trim().length() > 120) {
-            throw new IllegalArgumentException("Nama Wp Tidak Boleh Kosong, Maksimal 120 Karakter!");
+        if (nama_wp == null || nama_wp.isBlank() || nama_wp.trim().length() > 150) {
+            throw new IllegalArgumentException("Nama Wp Tidak Boleh Kosong, Maksimal 150 Karakter!");
         }
 
         this.nama_wp = nama_wp.trim();
@@ -77,43 +85,80 @@ public class Wajib_Pajak {
 
         String nilai = jenis_wp.trim().toUpperCase();
 
-        if (!nilai.trim().equals("PERORANGAN") && !nilai.equals("BADAN")) {
-            throw new IllegalArgumentException("Jenis Wp Hanya Boleh PERORANGAN Atau BADAN");
+        if (!nilai.trim().equals("PERORANGAN") && !nilai.equals("BADAN")
+                && !nilai.trim().equals("INSTANSI_PEMERINTAH")) {
+            throw new IllegalArgumentException("Jenis Wp Hanya Boleh PERORANGAN, BADAN Atau INSTANSI PEMERINTAH!");
         }
 
         this.jenis_wp = nilai;
     }
 
     public void setNamaPenanggungJawab(String nama_penanggung_jawab) {
-        if (nama_penanggung_jawab == null || nama_penanggung_jawab.isBlank()
-                || nama_penanggung_jawab.trim().length() > 120) {
-            throw new IllegalArgumentException("Nama Penanggung Jawab Tidak Boleh Kosong, Makasimal 120 Karakter!");
+        if (nama_penanggung_jawab == null || nama_penanggung_jawab.isBlank()) {
+            this.nama_penanggung_jawab = null;
+            return;
         }
 
-        this.nama_penanggung_jawab = nama_penanggung_jawab.trim();
+        String nilai = nama_penanggung_jawab.trim();
+
+        if (nilai.length() > 120) {
+            throw new IllegalArgumentException("Nama Penanggung Jawab Maksimal 120 Karakter!");
+        }
+
+        this.nama_penanggung_jawab = nilai;
     }
 
     public void setAlamat(String alamat) {
         if (alamat == null || alamat.isBlank()) {
-            throw new  IllegalArgumentException("Alamat Tidak Boleh Kosong!");
+            throw new IllegalArgumentException("Alamat Tidak Boleh Kosong!");
         }
 
         this.alamat = alamat.trim();
     }
 
     public void setNoTelepon(String no_telepon) {
-        
+        if (no_telepon == null || no_telepon.isBlank()) {
+            this.no_telepon = null;
+            return;
+        }
+
+        String nilai = no_telepon.trim();
+
+        if (!nilai.matches("[0-9]{1,20}")) {
+            throw new IllegalArgumentException("No Telepon Hanya Angka Maksimal 20 Karakter!");
+        }
+
+        this.no_telepon = nilai;
     }
 
     public void setEmail(String email) {
+        if (email == null || email.isBlank()) {
+            this.email = null;
+            return;
+        }
 
+        String nilai = email.trim();
+
+        if (nilai.length() > 100) {
+            throw new IllegalArgumentException("Email Maksimal 100 Karakter!");
+        }
+
+        if (!nilai.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
+            throw new IllegalArgumentException("Format Email Tidak Valid!");
+        }
+
+        this.email = nilai;
     }
 
     public void setStatusAktif(byte status_aktif) {
+        if (status_aktif != 0 && status_aktif != 1) {
+            throw new IllegalArgumentException("Status Aktif Hanya Boleh 0 Atau 1!");
+        }
 
+        this.status_aktif = status_aktif;
     }
 
     public void setTanggalBuat(Timestamp tanggal_buat) {
-
+        this.tanggal_buat = tanggal_buat;
     }
 }
