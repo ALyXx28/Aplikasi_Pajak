@@ -51,9 +51,14 @@ public class Metode_Pembayaran {
 
     public void setKeterangan(String keterangan) {
 
-        String nilai = keterangan == null ? "" : keterangan.trim();
+        if (keterangan == null || keterangan.isBlank()) {
+            this.keterangan = null;
+            return;
+        }
 
-        if (keterangan.trim().length() > 150) {
+        String nilai = keterangan.trim();
+
+        if (nilai.length() > 150) {
             throw new IllegalArgumentException("Keterangan Maksimal 150 Karakter!");
         }
 
@@ -62,7 +67,7 @@ public class Metode_Pembayaran {
 
     public void setStatusAktif(byte status_aktif) {
         if (status_aktif != 0 && status_aktif != 1) {
-            throw new IllegalArgumentException("Statatus Aktif Hanya Boleh 0 Atau 1!");
+            throw new IllegalArgumentException("Status Aktif Hanya Boleh 0 Atau 1!");
         }
 
         this.status_aktif = status_aktif;

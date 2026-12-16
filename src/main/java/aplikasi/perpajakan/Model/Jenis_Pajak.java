@@ -9,7 +9,6 @@ public class Jenis_Pajak {
     public Jenis_Pajak(String kode_jenis, String nama_jp, String deskripsi, byte status_aktif) {
         setKodeJenis(kode_jenis);
         setNamaJp(nama_jp);
-        setNamaJp(nama_jp);
         setDeskripsi(deskripsi);
         setStatusAktif(status_aktif);
     }
@@ -51,7 +50,12 @@ public class Jenis_Pajak {
     }
 
     public void setDeskripsi(String deskripsi) {
-        this.deskripsi.trim();
+        if (deskripsi == null || deskripsi.isBlank()) {
+            this.deskripsi = null;
+        } else {
+            this.deskripsi = deskripsi.trim();
+        }
+
     }
 
     public void setStatusAktif(byte status_aktif) {
