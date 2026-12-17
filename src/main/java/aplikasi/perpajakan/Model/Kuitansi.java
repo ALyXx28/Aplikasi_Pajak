@@ -85,7 +85,7 @@ public class Kuitansi {
 
     public void setJumlahCetak(int jumlah_cetak) {
         if (jumlah_cetak <= 0) {
-            throw new IllegalArgumentException("Jumlah Cetak Tidak Boleh 0!");
+            throw new IllegalArgumentException("Jumlah Cetak Harus Lebih Dari 0!");
         }
 
         this.jumlah_cetak = jumlah_cetak;
