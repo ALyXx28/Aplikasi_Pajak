@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 public class Kuitansi {
     private String nomor_kuitansi;
     private LocalDateTime tanggal_cetak;
-    // JANGAN LUPA TAMBA MODEL PEMBAYARAN KURANG SATU!!!!!!
+    // JANGAN LUPA TAMBA MODEL PEMBAYARAN KURANG SATU!!!!!!!
     private String nama_penyetor;
     private int jumlah_cetak;
 
