@@ -162,7 +162,7 @@ public class DatabaseConnection {
                     CREATE TABLE IF NOT EXISTS pembayaran (
                         kode_pembayaran VARCHAR(35) NOT NULL PRIMARY KEY,
                         nomor_tagihan VARCHAR(35) NOT NULL,
-                        nip_kode INT NOT NULL,
+                        nip_kode VARCHAR(25) NOT NULL,
                         kode_metode VARCHAR(15) NOT NULL,
                         tanggal_bayar DATETIME NOT NULL,
                         jumlah_bayar DECIMAL(15,2) NOT NULL,
