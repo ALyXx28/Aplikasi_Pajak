@@ -1,25 +1,20 @@
 package aplikasi.perpajakan.Model;
 
 public class Petugas {
-    private int id_petugas;
-    private String nip_kode;
+    private String kode_nip;
     private String nama_petugas;
     private String username;
     private String password_hash;
     private String role;
     private byte status_aktif;
 
-    public Petugas(int id_petugas, String nip_kode, String nama_petugas, String username, String password_hash,
+    public Petugas(String kode_nip, String nama_petugas, String username, String password_hash,
             String role, byte status_aktif) {
 
     }
 
-    public int getIdPetugas() {
-        return id_petugas;
-    }
-
-    public String getNipKode() {
-        return nip_kode;
+    public String getKodenip() {
+        return kode_nip;
     }
 
     public String getNamaPetugas() {
@@ -42,22 +37,27 @@ public class Petugas {
         return status_aktif;
     }
 
-    public void setIdPetugas(int id_petugas) {
-        if (id_petugas <= 0) {
-            throw new IllegalArgumentException("Id Petugas Tidak Boleh Negatif!");
+    public void setKodeNip(String kode_nip) {
+        if (kode_nip == null || kode_nip.isBlank() || !kode_nip.trim().matches("[A-Za-z0-9]{1,25}")) {
+            throw new IllegalArgumentException(
+                    "Kode Nip Tidak Boleh Kosong, Hanya Boleh Huruf Dan Angka Maksimal 25 Karakter!");
         }
 
-        this.id_petugas = id_petugas;
-    }
-
-    public void setNipKode(String nip_kode) {
-        // if (nip_kode == null || nip_kode.isBlank() || ) {
-            
-        // }
+        this.kode_nip = kode_nip.trim();
     }
 
     public void setNamaPetugas(String nama_petugas) {
+        if (nama_petugas == null || nama_petugas.isBlank()) {
+            throw new IllegalArgumentException("Nama Petugas Tidak Boleh Kosong!");
+        }
 
+        String nilai = nama_petugas.trim();
+
+        if (nilai.length() > 100) {
+            throw new IllegalArgumentException("Nama Petugas Makasimal 100 Karakter!");
+        }
+
+        this.nama_petugas = nilai;
     }
 
     public void setUsername(String username) {
