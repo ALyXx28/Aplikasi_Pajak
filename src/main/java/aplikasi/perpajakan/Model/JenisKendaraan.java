@@ -2,13 +2,13 @@ package aplikasi.perpajakan.Model;
 
 import java.math.BigDecimal;
 
-public class Jenis_Kendaraan {
+public class JenisKendaraan {
     private String kode_jk;
     private String nama_jk;
     private BigDecimal bobot;
     private byte status_aktif;
 
-    public Jenis_Kendaraan(String kode_jk, String nama_jk, BigDecimal bobot, byte status) {
+    public JenisKendaraan(String kode_jk, String nama_jk, BigDecimal bobot, byte status) {
         setKodeJk(kode_jk);
         setNamaJk(nama_jk);
         setBobot(bobot);

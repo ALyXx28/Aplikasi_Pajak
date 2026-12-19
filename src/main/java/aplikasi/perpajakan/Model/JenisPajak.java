@@ -1,12 +1,12 @@
 package aplikasi.perpajakan.Model;
 
-public class Jenis_Pajak {
+public class JenisPajak {
     private String kode_jenis;
     private String nama_jp;
     private String deskripsi;
     private byte status_aktif;
 
-    public Jenis_Pajak(String kode_jenis, String nama_jp, String deskripsi, byte status_aktif) {
+    public JenisPajak(String kode_jenis, String nama_jp, String deskripsi, byte status_aktif) {
         setKodeJenis(kode_jenis);
         setNamaJp(nama_jp);
         setDeskripsi(deskripsi);

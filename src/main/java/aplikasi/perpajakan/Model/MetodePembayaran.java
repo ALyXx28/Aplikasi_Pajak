@@ -1,12 +1,12 @@
 package aplikasi.perpajakan.Model;
 
-public class Metode_Pembayaran {
+public class MetodePembayaran {
     private String kode_metode;
     private String nama_metode;
     private String keterangan;
     private byte status_aktif;
 
-    public Metode_Pembayaran(String kode_metode, String nama_metode, String keterangan, byte status_aktif) {
+    public MetodePembayaran(String kode_metode, String nama_metode, String keterangan, byte status_aktif) {
         setKodeMetode(kode_metode);
         setNamaMetode(nama_metode);
         setKeterangan(keterangan);

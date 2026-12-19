@@ -2,7 +2,7 @@ package aplikasi.perpajakan.Model;
 
 import java.sql.Timestamp;
 
-public class Wajib_Pajak {
+public class WajibPajak {
     private String npwp_nik;
     private String nama_wp;
     private String jenis_wp;
@@ -13,7 +13,7 @@ public class Wajib_Pajak {
     private byte status_aktif;
     private Timestamp tanggal_buat;
 
-    public Wajib_Pajak(String npwp_nik, String nama_wp, String jenis_wp, String nama_penanggung_jawab, String alamat,
+    public WajibPajak(String npwp_nik, String nama_wp, String jenis_wp, String nama_penanggung_jawab, String alamat,
             String no_telepon, String email, byte status_aktif, Timestamp tanggal_buat) {
         setNpwpNik(npwp_nik);
         setNamaWp(nama_wp);
