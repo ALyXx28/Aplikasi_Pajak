@@ -15,7 +15,7 @@ public class Petugas {
     }
 
     public int getIdPetugas() {
-        return  id_petugas;
+        return id_petugas;
     }
 
     public String getNipKode() {
@@ -27,7 +27,7 @@ public class Petugas {
     }
 
     public String getUsername() {
-        return  username;
+        return username;
     }
 
     public String getPasswordHash() {
@@ -40,5 +40,39 @@ public class Petugas {
 
     public byte getStatusAktif() {
         return status_aktif;
+    }
+
+    public void setIdPetugas(int id_petugas) {
+        if (id_petugas <= 0) {
+            throw new IllegalArgumentException("Id Petugas Tidak Boleh Negatif!");
+        }
+
+        this.id_petugas = id_petugas;
+    }
+
+    public void setNipKode(String nip_kode) {
+        // if (nip_kode == null || nip_kode.isBlank() || ) {
+            
+        // }
+    }
+
+    public void setNamaPetugas(String nama_petugas) {
+
+    }
+
+    public void setUsername(String username) {
+
+    }
+
+    public void setPasswordHash(String password_hash) {
+
+    }
+
+    public void setRole(String role) {
+
+    }
+
+    public void setStatusAktif(byte status_aktif) {
+
     }
 }
