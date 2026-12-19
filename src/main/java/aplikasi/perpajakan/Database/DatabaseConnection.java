@@ -162,14 +162,14 @@ public class DatabaseConnection {
                     CREATE TABLE IF NOT EXISTS pembayaran (
                         kode_pembayaran VARCHAR(35) NOT NULL PRIMARY KEY,
                         nomor_tagihan VARCHAR(35) NOT NULL,
-                        nip_kode VARCHAR(25) NOT NULL,
+                        kode_nip VARCHAR(25) NOT NULL,
                         kode_metode VARCHAR(15) NOT NULL,
                         tanggal_bayar DATETIME NOT NULL,
                         jumlah_bayar DECIMAL(15,2) NOT NULL,
                         nomor_referensi_bank VARCHAR(60),
                         status_pembayaran ENUM('BERHASIL', 'PENDING', 'BATAL') DEFAULT 'BERHASIL',
                         FOREIGN KEY (nomor_tagihan) REFERENCES tagihan (nomor_tagihan),
-                        FOREIGN KEY (nip_kode) REFERENCES petugas (nip_kode),
+                        FOREIGN KEY (kode_nip) REFERENCES petugas (kode_nip),
                         FOREIGN KEY (kode_metode) REFERENCES metode_pembayaran (kode_metode)
                     )
                     """,
