@@ -1,6 +1,7 @@
 package aplikasi.perpajakan.DAO.DAOImpl;
 
 import aplikasi.perpajakan.DAO.JenisPajakDao;
+import aplikasi.perpajakan.Database.DatabaseConnection;
 import aplikasi.perpajakan.Model.JenisPajak;
 
 import java.sql.*;
@@ -12,28 +13,86 @@ public class JenisPajakDaoImpl implements JenisPajakDao {
     public void insert(JenisPajak jp) throws SQLException {
         String sql = "INSERT INTO jenis_pajak (kode_jenis, nama_jp, deskripsi, status_aktif)VALUES (?, ?, ?, ?)";
 
+        try (Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, jp.getKodeJenis());
+            ps.setString(2, jp.getNamaJp());
+            ps.setString(3, jp.getDeskripsi());
+            ps.setByte(4, jp.getStatusAktif());
+            ps.executeUpdate();
+
+        }
+
         
     }
 
     @Override
     public List<JenisPajak> findAll() throws SQLException {
+        String sql = "SELECT kode_jenis, nama_jp, deskripsi, status_aktif FROM jenis_pajak ORDER BY kode_jenis";
         List<JenisPajak> isiData = new ArrayList<>();
+        try (Connection conn = DatabaseConnection.getConnection(); 
+             PreparedStatement PS = conn.prepareStatement(sql);
+            ResultSet rs = PS.executeQuery();
+        ){
+            while (rs.next()) {
+                isiData.add(buatJenisPajak(rs));
+            }
 
+        } 
         return isiData;
     }
 
     @Override
     public JenisPajak findByKodeJenis(String kode_jenis) throws SQLException {
+        String sql = "SELECT kode_jenis, nama_jp, deskripsi, status_aktif FROM jenis_pajak WHERE kode_jenis = ?";
+        try (Connection conn = DatabaseConnection.getConnection();) {
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ps.setString(1,  kode_jenis);
+                ResultSet rd = ps.executeQuery();
+                if (rd.next()) {
+                    return buatJenisPajak(rd);
+                }
+ }
         return null;
     }
 
     @Override
     public void update(JenisPajak jp) throws SQLException {
+        String sql = "UPDATE jenis_pajak SET nama_jp = ?, deskrpsi  = ?, status_aktif = ? WHERE kode_jenis = ?";
+        try (Connection conn = DatabaseConnection.getConnection();) {
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setString(1, jp.getNamaJp());
+            ps.setString(2,jp.getDeskripsi());
+            ps.setByte(3, jp.getStatusAktif());
+            ps.setString(4,jp.getKodeJenis());
+            
+            int nilai = ps.executeUpdate();
+
+            if (nilai == 0) {
+                throw new SQLException("jenis pajak dengan kode jenis " + jp.getKodeJenis() + " tidak ditemukan");
+            }
+        
+
+            
+        }
 
     }
 
     @Override
     public void delete(String kode_jenis) throws SQLException {
+        String sql = "DELETE FROM  jenis_pajak WHERE kode_jenis = ?";
+        try (Connection conn = DatabaseConnection.getConnection();) {
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setString(1, kode_jenis);
+           
+            int nilai = ps.executeUpdate();
+
+            if (nilai == 0) {
+                throw new SQLException("jenis pajak dengan kode jenis " + kode_jenis + " tidak ditemukan");
+            }
+
+        }
 
     }
 
