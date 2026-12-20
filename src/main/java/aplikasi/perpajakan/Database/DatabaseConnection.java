@@ -37,7 +37,7 @@ public class DatabaseConnection {
                         kode_nip VARCHAR(25) NOT NULL PRIMARY KEY,
                         nama_petugas VARCHAR(100) NOT NULL,
                         username VARCHAR(50) NOT NULL UNIQUE,
-                        password_hash VARCHAR(255) NOT NULL,
+                        password VARCHAR(255) NOT NULL,
                         role ENUM('ADMIN', 'OPERATOR', 'KASIR') NOT NULL,
                         status_aktif TINYINT(1) DEFAULT 1
                     )

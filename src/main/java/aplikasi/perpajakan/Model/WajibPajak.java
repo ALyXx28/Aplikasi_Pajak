@@ -161,4 +161,9 @@ public class WajibPajak {
     public void setTanggalBuat(Timestamp tanggal_buat) {
         this.tanggal_buat = tanggal_buat;
     }
+
+    @Override
+    public String toString() {
+        return nama_wp;
+    }
 }

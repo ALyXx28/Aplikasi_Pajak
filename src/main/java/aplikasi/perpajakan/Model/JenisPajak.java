@@ -65,4 +65,9 @@ public class JenisPajak {
 
         this.status_aktif = status_aktif;
     }
+
+    @Override
+    public String toString() {
+        return nama_jp;
+    }
 }

@@ -4,11 +4,11 @@ public class Petugas {
     private String kode_nip;
     private String nama_petugas;
     private String username;
-    private String password_hash;
+    private String password;
     private String role;
     private byte status_aktif;
 
-    public Petugas(String kode_nip, String nama_petugas, String username, String password_hash,
+    public Petugas(String kode_nip, String nama_petugas, String username, String password,
             String role, byte status_aktif) {
 
     }
@@ -25,8 +25,8 @@ public class Petugas {
         return username;
     }
 
-    public String getPasswordHash() {
-        return password_hash;
+    public String getPassword() {
+        return password;
     }
 
     public String getRole() {
@@ -38,7 +38,7 @@ public class Petugas {
     }
 
     public void setKodeNip(String kode_nip) {
-        if (kode_nip == null || kode_nip.isBlank() || !kode_nip.trim().matches("[A-Za-z0-9]{1,25}")) {
+        if (kode_nip == null || !kode_nip.trim().matches("[A-Za-z0-9]{1,25}")) {
             throw new IllegalArgumentException(
                     "Kode Nip Tidak Boleh Kosong, Hanya Boleh Huruf Dan Angka Maksimal 25 Karakter!");
         }
@@ -61,18 +61,53 @@ public class Petugas {
     }
 
     public void setUsername(String username) {
+        if (username == null || !username.trim().matches("[A-Za-z]{1,50}")) {
+            throw new IllegalArgumentException(
+                    "Username Tidak Boleh Kosong, Username Hanya boleh Huruf Maksimal 50 Karakter!");
+        }
 
+        this.username = username.trim();
     }
 
-    public void setPasswordHash(String password_hash) {
+    public void setPassword(String password) {
+        if (password == null || password.isBlank()) {
+            throw new IllegalArgumentException("Password Tidak Boleh Kosong!");
+        }
+
+        String nilai = password.trim();
+
+        if (nilai.length() > 255) {
+            throw new IllegalArgumentException("Password Maksimal 255 karakter!");
+        }
+
+        this.password = nilai;
 
     }
 
     public void setRole(String role) {
+        if (role == null || role.isBlank()) {
+            throw new IllegalArgumentException("Role Tidak Boleh Kosong!");
+        }
 
+        String nilai = role.trim().toUpperCase();
+
+        if (!nilai.equals("ADMIN") && !nilai.equals("OPERATOR") && !nilai.equals("KASIR")) {
+            throw new IllegalArgumentException("Role Hanya Boleh ADMIN, OPERATOR Atau KASIR!");
+        }
+
+        this.role = nilai;
     }
 
     public void setStatusAktif(byte status_aktif) {
+        if (status_aktif != 0 && status_aktif != 1) {
+            throw new IllegalArgumentException("Status Aktif Hanya Boleh 0 Atau 1!");
+        }
 
+        this.status_aktif = status_aktif;
+    }
+
+    @Override
+    public String toString() {
+        return nama_petugas;
     }
 }

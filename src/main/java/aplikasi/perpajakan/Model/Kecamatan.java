@@ -66,4 +66,9 @@ public class Kecamatan {
 
         this.status_aktif = status_aktif;
     }
+
+    @Override
+    public String toString() {
+        return nama_samsat;
+    }
 }

@@ -91,4 +91,9 @@ public class Kuitansi {
         this.jumlah_cetak = jumlah_cetak;
     }
 
+    @Override
+    public String toString() {
+        return nama_penyetor;
+    }
+
 }
