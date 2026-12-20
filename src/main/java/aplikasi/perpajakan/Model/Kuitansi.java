@@ -1,6 +1,7 @@
 package aplikasi.perpajakan.Model;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 public class Kuitansi {
     private String nomor_kuitansi;
@@ -93,7 +94,19 @@ public class Kuitansi {
 
     @Override
     public String toString() {
-        return nama_penyetor;
+        return nomor_kuitansi + " - " + nama_penyetor;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Kuitansi other)) return false;
+        return Objects.equals(nomor_kuitansi, other.nomor_kuitansi);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(nomor_kuitansi);
     }
 
 }

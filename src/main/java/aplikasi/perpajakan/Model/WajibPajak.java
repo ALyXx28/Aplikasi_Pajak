@@ -1,6 +1,7 @@
 package aplikasi.perpajakan.Model;
 
 import java.sql.Timestamp;
+import java.util.Objects;
 
 public class WajibPajak {
     private String npwp_nik;
@@ -164,6 +165,18 @@ public class WajibPajak {
 
     @Override
     public String toString() {
-        return nama_wp;
+        return npwp_nik + " - " + nama_wp;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof WajibPajak other)) return false;
+        return Objects.equals(npwp_nik, other.npwp_nik);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(npwp_nik);
     }
 }

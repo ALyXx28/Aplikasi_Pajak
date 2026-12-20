@@ -59,7 +59,7 @@ public class JenisPajakDaoImpl implements JenisPajakDao {
 
     @Override
     public void update(JenisPajak jp) throws SQLException {
-        String sql = "UPDATE jenis_pajak SET nama_jp = ?, deskrpsi  = ?, status_aktif = ? WHERE kode_jenis = ?";
+        String sql = "UPDATE jenis_pajak SET nama_jp = ?, deskripsi = ?, status_aktif = ? WHERE kode_jenis = ?";
         try (Connection conn = DatabaseConnection.getConnection();) {
             PreparedStatement ps = conn.prepareStatement(sql);
             ps.setString(1, jp.getNamaJp());

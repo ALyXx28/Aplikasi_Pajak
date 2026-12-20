@@ -1,13 +1,15 @@
 package aplikasi.perpajakan.Model;
 
-public class Kecamatan {
+import java.util.Objects;
+
+public class Wilayah {
     private String kode_wilayah;
     private String nama_samsat;
     private String kabupaten_kota;
     private byte status_aktif;
 
-    public Kecamatan(String kode_wilayah, String nama_samsat, String kabupaten_kota, byte status_aktif) {
-        setKabupatenKota(kabupaten_kota);
+    public Wilayah(String kode_wilayah, String nama_samsat, String kabupaten_kota, byte status_aktif) {
+        setKodeWilayah(kode_wilayah);
         setNamaSamsat(nama_samsat);
         setKabupatenKota(kabupaten_kota);
         setStatusAktif(status_aktif);
@@ -69,6 +71,20 @@ public class Kecamatan {
 
     @Override
     public String toString() {
-        return nama_samsat;
+        return kode_wilayah + " - " + nama_samsat + " (" + kabupaten_kota + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o)
+            return true;
+        if (!(o instanceof Wilayah other))
+            return false;
+        return Objects.equals(kode_wilayah, other.kode_wilayah);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(kode_wilayah);
     }
 }

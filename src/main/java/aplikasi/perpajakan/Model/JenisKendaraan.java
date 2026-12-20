@@ -2,6 +2,7 @@ package aplikasi.perpajakan.Model;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.Objects;
 
 public class JenisKendaraan {
     private String kode_jk;
@@ -81,6 +82,18 @@ public class JenisKendaraan {
 
     @Override
     public String toString() {
-        return nama_jk;
+        return kode_jk + " - " + nama_jk + " (" + bobot.stripTrailingZeros().toPlainString() + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof JenisKendaraan other)) return false;
+        return Objects.equals(kode_jk, other.kode_jk);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(kode_jk);
     }
 }

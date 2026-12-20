@@ -1,5 +1,7 @@
 package aplikasi.perpajakan.Model;
 
+import java.util.Objects;
+
 public class Petugas {
     private String kode_nip;
     private String nama_petugas;
@@ -10,7 +12,12 @@ public class Petugas {
 
     public Petugas(String kode_nip, String nama_petugas, String username, String password,
             String role, byte status_aktif) {
-
+        setKodeNip(kode_nip);
+        setNamaPetugas(nama_petugas);
+        setUsername(username);
+        setPassword(password);
+        setRole(role);
+        setStatusAktif(status_aktif);
     }
 
     public String getKodenip() {
@@ -108,6 +115,18 @@ public class Petugas {
 
     @Override
     public String toString() {
-        return nama_petugas;
+        return kode_nip + " - " + nama_petugas + " (" + role + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Petugas other)) return false;
+        return Objects.equals(kode_nip, other.kode_nip);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(kode_nip);
     }
 }

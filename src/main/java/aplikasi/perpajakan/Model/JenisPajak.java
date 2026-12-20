@@ -1,5 +1,7 @@
 package aplikasi.perpajakan.Model;
 
+import java.util.Objects;
+
 public class JenisPajak {
     private String kode_jenis;
     private String nama_jp;
@@ -68,6 +70,18 @@ public class JenisPajak {
 
     @Override
     public String toString() {
-        return nama_jp;
+        return kode_jenis + " - " + nama_jp;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof JenisPajak other)) return false;
+        return Objects.equals(kode_jenis, other.kode_jenis);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(kode_jenis);
     }
 }

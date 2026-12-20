@@ -1,5 +1,7 @@
 package aplikasi.perpajakan.Model;
 
+import java.util.Objects;
+
 public class MetodePembayaran {
     private String kode_metode;
     private String nama_metode;
@@ -75,6 +77,18 @@ public class MetodePembayaran {
 
     @Override
     public String toString() {
-        return nama_metode;
+        return kode_metode + " - " + nama_metode;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof MetodePembayaran other)) return false;
+        return Objects.equals(kode_metode, other.kode_metode);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(kode_metode);
     }
 }
