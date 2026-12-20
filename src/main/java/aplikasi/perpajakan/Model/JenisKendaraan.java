@@ -1,6 +1,7 @@
 package aplikasi.perpajakan.Model;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public class JenisKendaraan {
     private String kode_jk;
@@ -56,7 +57,18 @@ public class JenisKendaraan {
             throw new IllegalArgumentException("Bobot Harus Antara 0 Sampai 100!");
         }
 
-        this.bobot = bobot;
+        if (bobot.stripTrailingZeros().scale() > 3) {
+            throw new IllegalArgumentException("Bobot Maksimal 3 Angka Di Belakang Koma!");
+        }
+
+        BigDecimal nilai = bobot.setScale(3, RoundingMode.UNNECESSARY);
+
+        if (nilai.precision() > 6) {
+            throw new IllegalArgumentException("Bobot Maksimal 3 Digit Di Depan Koma!");
+        }
+
+        this.bobot = nilai;
+
     }
 
     public void setStatusAktif(byte status_aktif) {
