@@ -99,8 +99,10 @@ public class Kuitansi {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Kuitansi other)) return false;
+        if (this == o)
+            return true;
+        if (!(o instanceof Kuitansi other))
+            return false;
         return Objects.equals(nomor_kuitansi, other.nomor_kuitansi);
     }
 

@@ -170,8 +170,10 @@ public class WajibPajak {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof WajibPajak other)) return false;
+        if (this == o)
+            return true;
+        if (!(o instanceof WajibPajak other))
+            return false;
         return Objects.equals(npwp_nik, other.npwp_nik);
     }
 

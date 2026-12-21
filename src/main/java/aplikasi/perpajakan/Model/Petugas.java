@@ -120,8 +120,10 @@ public class Petugas {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Petugas other)) return false;
+        if (this == o)
+            return true;
+        if (!(o instanceof Petugas other))
+            return false;
         return Objects.equals(kode_nip, other.kode_nip);
     }
 

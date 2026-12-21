@@ -87,8 +87,10 @@ public class JenisKendaraan {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof JenisKendaraan other)) return false;
+        if (this == o)
+            return true;
+        if (!(o instanceof JenisKendaraan other))
+            return false;
         return Objects.equals(kode_jk, other.kode_jk);
     }
 
