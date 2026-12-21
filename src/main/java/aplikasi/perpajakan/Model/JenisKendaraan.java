@@ -62,13 +62,7 @@ public class JenisKendaraan {
             throw new IllegalArgumentException("Bobot Maksimal 3 Angka Di Belakang Koma!");
         }
 
-        BigDecimal nilai = bobot.setScale(3, RoundingMode.UNNECESSARY);
-
-        if (nilai.precision() > 6) {
-            throw new IllegalArgumentException("Bobot Maksimal 3 Digit Di Depan Koma!");
-        }
-
-        this.bobot = nilai;
+        this.bobot = bobot.setScale(3, RoundingMode.UNNECESSARY);
 
     }
 
