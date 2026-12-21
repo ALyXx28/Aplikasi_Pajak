@@ -3,24 +3,24 @@ package aplikasi.perpajakan.Model;
 import java.util.Objects;
 
 public class JenisPajak {
-    private String kode_jenis;
-    private String nama_jp;
+    private String kodeJenis;
+    private String namaJp;
     private String deskripsi;
-    private byte status_aktif;
+    private byte statusAktif;
 
-    public JenisPajak(String kode_jenis, String nama_jp, String deskripsi, byte status_aktif) {
-        setKodeJenis(kode_jenis);
-        setNamaJp(nama_jp);
+    public JenisPajak(String kodeJenis, String namaJp, String deskripsi, byte statusAktif) {
+        setKodeJenis(kodeJenis);
+        setNamaJp(namaJp);
         setDeskripsi(deskripsi);
-        setStatusAktif(status_aktif);
+        setStatusAktif(statusAktif);
     }
 
     public String getKodeJenis() {
-        return kode_jenis;
+        return kodeJenis;
     }
 
     public String getNamaJp() {
-        return nama_jp;
+        return namaJp;
     }
 
     public String getDeskripsi() {
@@ -28,27 +28,27 @@ public class JenisPajak {
     }
 
     public byte getStatusAktif() {
-        return status_aktif;
+        return statusAktif;
     }
 
-    public void setKodeJenis(String kode_jenis) {
-        if (kode_jenis == null || kode_jenis.isBlank()) {
+    public void setKodeJenis(String kodeJenis) {
+        if (kodeJenis == null || kodeJenis.isBlank()) {
             throw new IllegalArgumentException("Kode Jenis Tidak Boleh Kosong!");
         }
 
-        if (!kode_jenis.trim().matches("[A-Za-z0-9]{1,15}")) {
+        if (!kodeJenis.trim().matches("[A-Za-z0-9]{1,15}")) {
             throw new IllegalArgumentException("Kode Jenis Hanya Huruf Atau Angka Maksimal 15 Karakter!");
         }
 
-        this.kode_jenis = kode_jenis.trim();
+        this.kodeJenis = kodeJenis.trim();
     }
 
-    public void setNamaJp(String nama_jp) {
-        if (nama_jp == null || nama_jp.isBlank() || nama_jp.trim().length() > 100) {
+    public void setNamaJp(String namaJp) {
+        if (namaJp == null || namaJp.isBlank() || namaJp.trim().length() > 100) {
             throw new IllegalArgumentException("Nama Jp Tidak Boleh Kosong, Maksimal 100 Karakter!");
         }
 
-        this.nama_jp = nama_jp.trim();
+        this.namaJp = namaJp.trim();
     }
 
     public void setDeskripsi(String deskripsi) {
@@ -60,17 +60,17 @@ public class JenisPajak {
 
     }
 
-    public void setStatusAktif(byte status_aktif) {
-        if (status_aktif != 0 && status_aktif != 1) {
+    public void setStatusAktif(byte statusAktif) {
+        if (statusAktif != 0 && statusAktif != 1) {
             throw new IllegalArgumentException("Status Aktif Hanya Boleh 0 Atau 1!");
         }
 
-        this.status_aktif = status_aktif;
+        this.statusAktif = statusAktif;
     }
 
     @Override
     public String toString() {
-        return kode_jenis + " - " + nama_jp;
+        return kodeJenis + " - " + namaJp;
     }
 
     @Override
@@ -79,11 +79,11 @@ public class JenisPajak {
             return true;
         if (!(o instanceof JenisPajak other))
             return false;
-        return Objects.equals(kode_jenis, other.kode_jenis);
+        return Objects.equals(kodeJenis, other.kodeJenis);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(kode_jenis);
+        return Objects.hashCode(kodeJenis);
     }
 }

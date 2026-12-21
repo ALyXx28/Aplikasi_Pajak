@@ -5,24 +5,24 @@ import java.math.RoundingMode;
 import java.util.Objects;
 
 public class JenisKendaraan {
-    private String kode_jk;
-    private String nama_jk;
+    private String kodeJk;
+    private String namaJk;
     private BigDecimal bobot;
-    private byte status_aktif;
+    private byte statusAktif;
 
-    public JenisKendaraan(String kode_jk, String nama_jk, BigDecimal bobot, byte status) {
-        setKodeJk(kode_jk);
-        setNamaJk(nama_jk);
+    public JenisKendaraan(String kodeJk, String namaJk, BigDecimal bobot, byte statusAktif) {
+        setKodeJk(kodeJk);
+        setNamaJk(namaJk);
         setBobot(bobot);
-        setStatusAktif(status);
+        setStatusAktif(statusAktif);
     }
 
     public String getKodeJk() {
-        return kode_jk;
+        return kodeJk;
     }
 
     public String getNamaJk() {
-        return nama_jk;
+        return namaJk;
     }
 
     public BigDecimal getBobot() {
@@ -30,27 +30,27 @@ public class JenisKendaraan {
     }
 
     public byte getStatusAktif() {
-        return status_aktif;
+        return statusAktif;
     }
 
-    public void setKodeJk(String kode_jk) {
-        if (kode_jk == null || kode_jk.isBlank()) {
+    public void setKodeJk(String kodeJk) {
+        if (kodeJk == null || kodeJk.isBlank()) {
             throw new IllegalArgumentException("Kode Jk Tidak Boleh Kosong!");
         }
 
-        if (!kode_jk.trim().matches("[A-Za-z0-9]{1,15}")) {
+        if (!kodeJk.trim().matches("[A-Za-z0-9]{1,15}")) {
             throw new IllegalArgumentException("Kode Jk Hanya Huruf Atau Angka Maksimal 15 Karakter!");
         }
 
-        this.kode_jk = kode_jk.trim();
+        this.kodeJk = kodeJk.trim();
     }
 
-    public void setNamaJk(String nama_jk) {
-        if (nama_jk == null || nama_jk.isBlank() || nama_jk.trim().length() > 60) {
+    public void setNamaJk(String namaJk) {
+        if (namaJk == null || namaJk.isBlank() || namaJk.trim().length() > 60) {
             throw new IllegalArgumentException("Nama Jk Tidak Boleh Kosong, Maksimal 60 Karakter!");
         }
 
-        this.nama_jk = nama_jk.trim();
+        this.namaJk = namaJk.trim();
     }
 
     public void setBobot(BigDecimal bobot) {
@@ -72,17 +72,17 @@ public class JenisKendaraan {
 
     }
 
-    public void setStatusAktif(byte status_aktif) {
-        if (status_aktif != 0 && status_aktif != 1) {
+    public void setStatusAktif(byte statusAktif) {
+        if (statusAktif != 0 && statusAktif != 1) {
             throw new IllegalArgumentException("Status Aktif Hanya Boleh 0 Atau 1!");
         }
 
-        this.status_aktif = status_aktif;
+        this.statusAktif = statusAktif;
     }
 
     @Override
     public String toString() {
-        return kode_jk + " - " + nama_jk + " (" + bobot.stripTrailingZeros().toPlainString() + ")";
+        return kodeJk + " - " + namaJk + " (" + bobot.stripTrailingZeros().toPlainString() + ")";
     }
 
     @Override
@@ -91,11 +91,11 @@ public class JenisKendaraan {
             return true;
         if (!(o instanceof JenisKendaraan other))
             return false;
-        return Objects.equals(kode_jk, other.kode_jk);
+        return Objects.equals(kodeJk, other.kodeJk);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(kode_jk);
+        return Objects.hashCode(kodeJk);
     }
 }

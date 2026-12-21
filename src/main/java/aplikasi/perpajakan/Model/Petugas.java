@@ -3,29 +3,29 @@ package aplikasi.perpajakan.Model;
 import java.util.Objects;
 
 public class Petugas {
-    private String kode_nip;
-    private String nama_petugas;
+    private String kodeNip;
+    private String namaPetugas;
     private String username;
     private String password;
     private String role;
-    private byte status_aktif;
+    private byte statusAktif;
 
-    public Petugas(String kode_nip, String nama_petugas, String username, String password,
-            String role, byte status_aktif) {
-        setKodeNip(kode_nip);
-        setNamaPetugas(nama_petugas);
+    public Petugas(String kodeNip, String namaPetugas, String username, String password,
+            String role, byte statusAktif) {
+        setKodeNip(kodeNip);
+        setNamaPetugas(namaPetugas);
         setUsername(username);
         setPassword(password);
         setRole(role);
-        setStatusAktif(status_aktif);
+        setStatusAktif(statusAktif);
     }
 
     public String getKodenip() {
-        return kode_nip;
+        return kodeNip;
     }
 
     public String getNamaPetugas() {
-        return nama_petugas;
+        return namaPetugas;
     }
 
     public String getUsername() {
@@ -41,30 +41,30 @@ public class Petugas {
     }
 
     public byte getStatusAktif() {
-        return status_aktif;
+        return statusAktif;
     }
 
-    public void setKodeNip(String kode_nip) {
-        if (kode_nip == null || !kode_nip.trim().matches("[A-Za-z0-9]{1,25}")) {
+    public void setKodeNip(String kodeNip) {
+        if (kodeNip == null || !kodeNip.trim().matches("[A-Za-z0-9]{1,25}")) {
             throw new IllegalArgumentException(
                     "Kode Nip Tidak Boleh Kosong, Hanya Boleh Huruf Dan Angka Maksimal 25 Karakter!");
         }
 
-        this.kode_nip = kode_nip.trim();
+        this.kodeNip = kodeNip.trim();
     }
 
-    public void setNamaPetugas(String nama_petugas) {
-        if (nama_petugas == null || nama_petugas.isBlank()) {
+    public void setNamaPetugas(String namaPetugas) {
+        if (namaPetugas == null || namaPetugas.isBlank()) {
             throw new IllegalArgumentException("Nama Petugas Tidak Boleh Kosong!");
         }
 
-        String nilai = nama_petugas.trim();
+        String nilai = namaPetugas.trim();
 
         if (nilai.length() > 100) {
             throw new IllegalArgumentException("Nama Petugas Makasimal 100 Karakter!");
         }
 
-        this.nama_petugas = nilai;
+        this.namaPetugas = nilai;
     }
 
     public void setUsername(String username) {
@@ -105,17 +105,17 @@ public class Petugas {
         this.role = nilai;
     }
 
-    public void setStatusAktif(byte status_aktif) {
-        if (status_aktif != 0 && status_aktif != 1) {
+    public void setStatusAktif(byte statusAktif) {
+        if (statusAktif != 0 && statusAktif != 1) {
             throw new IllegalArgumentException("Status Aktif Hanya Boleh 0 Atau 1!");
         }
 
-        this.status_aktif = status_aktif;
+        this.statusAktif = statusAktif;
     }
 
     @Override
     public String toString() {
-        return kode_nip + " - " + nama_petugas + " (" + role + ")";
+        return kodeNip + " - " + namaPetugas + " (" + role + ")";
     }
 
     @Override
@@ -124,11 +124,11 @@ public class Petugas {
             return true;
         if (!(o instanceof Petugas other))
             return false;
-        return Objects.equals(kode_nip, other.kode_nip);
+        return Objects.equals(kodeNip, other.kodeNip);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(kode_nip);
+        return Objects.hashCode(kodeNip);
     }
 }

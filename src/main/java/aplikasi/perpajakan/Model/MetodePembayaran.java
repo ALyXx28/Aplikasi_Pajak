@@ -3,24 +3,24 @@ package aplikasi.perpajakan.Model;
 import java.util.Objects;
 
 public class MetodePembayaran {
-    private String kode_metode;
-    private String nama_metode;
+    private String kodeMetode;
+    private String namaMetode;
     private String keterangan;
-    private byte status_aktif;
+    private byte statusAktif;
 
-    public MetodePembayaran(String kode_metode, String nama_metode, String keterangan, byte status_aktif) {
-        setKodeMetode(kode_metode);
-        setNamaMetode(nama_metode);
+    public MetodePembayaran(String kodeMetode, String namaMetode, String keterangan, byte statusAktif) {
+        setKodeMetode(kodeMetode);
+        setNamaMetode(namaMetode);
         setKeterangan(keterangan);
-        setStatusAktif(status_aktif);
+        setStatusAktif(statusAktif);
     }
 
     public String getKodeMetode() {
-        return kode_metode;
+        return kodeMetode;
     }
 
     public String getNamaMetode() {
-        return nama_metode;
+        return namaMetode;
     }
 
     public String getKeterangan() {
@@ -28,27 +28,27 @@ public class MetodePembayaran {
     }
 
     public byte getStatusAktif() {
-        return status_aktif;
+        return statusAktif;
     }
 
-    public void setKodeMetode(String kode_metode) {
-        if (kode_metode == null || kode_metode.isBlank()) {
+    public void setKodeMetode(String kodeMetode) {
+        if (kodeMetode == null || kodeMetode.isBlank()) {
             throw new IllegalArgumentException("Kode Metode Tidak Boleh Kosong!");
         }
 
-        if (!kode_metode.trim().matches("[A-Za-z0-9]{1,15}")) {
+        if (!kodeMetode.trim().matches("[A-Za-z0-9]{1,15}")) {
             throw new IllegalArgumentException("Kode Metode Hanya Huruf Atau Angka Maksimal Karakter 15!");
         }
 
-        this.kode_metode = kode_metode.trim();
+        this.kodeMetode = kodeMetode.trim();
     }
 
-    public void setNamaMetode(String nama_metode) {
-        if (nama_metode == null || nama_metode.isBlank() || nama_metode.trim().length() > 60) {
+    public void setNamaMetode(String namaMetode) {
+        if (namaMetode == null || namaMetode.isBlank() || namaMetode.trim().length() > 60) {
             throw new IllegalArgumentException("Nama Metode Tidak Boleh Kosong, Maksimal 60 Karakter!");
         }
 
-        this.nama_metode = nama_metode.trim();
+        this.namaMetode = namaMetode.trim();
     }
 
     public void setKeterangan(String keterangan) {
@@ -67,17 +67,17 @@ public class MetodePembayaran {
         this.keterangan = nilai;
     }
 
-    public void setStatusAktif(byte status_aktif) {
-        if (status_aktif != 0 && status_aktif != 1) {
+    public void setStatusAktif(byte statusAktif) {
+        if (statusAktif != 0 && statusAktif != 1) {
             throw new IllegalArgumentException("Status Aktif Hanya Boleh 0 Atau 1!");
         }
 
-        this.status_aktif = status_aktif;
+        this.statusAktif = statusAktif;
     }
 
     @Override
     public String toString() {
-        return kode_metode + " - " + nama_metode;
+        return kodeMetode + " - " + namaMetode;
     }
 
     @Override
@@ -86,11 +86,11 @@ public class MetodePembayaran {
             return true;
         if (!(o instanceof MetodePembayaran other))
             return false;
-        return Objects.equals(kode_metode, other.kode_metode);
+        return Objects.equals(kodeMetode, other.kodeMetode);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(kode_metode);
+        return Objects.hashCode(kodeMetode);
     }
 }

@@ -4,97 +4,97 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 public class Kuitansi {
-    private String nomor_kuitansi;
-    private LocalDateTime tanggal_cetak;
+    private String nomorKuitansi;
+    private LocalDateTime tanggalCetak;
     // JANGAN LUPA TAMBA MODEL PEMBAYARAN KURANG SATU!!!!!!!
-    private String nama_penyetor;
-    private int jumlah_cetak;
+    private String namaPenyetor;
+    private int jumlahCetak;
 
     // untuk input data baru di database
-    public Kuitansi(String nomor_kuitansi,
-            String nama_penyetor, int jumlah_cetak) {
-        setNomorKuitansi(nomor_kuitansi);
+    public Kuitansi(String nomorKuitansi,
+            String namaPenyetor, int jumlahCetak) {
+        setNomorKuitansi(nomorKuitansi);
         setTanggalCetakSekarang();
-        setNamaPenyetor(nama_penyetor);
-        setJumlahCetak(jumlah_cetak);
+        setNamaPenyetor(namaPenyetor);
+        setJumlahCetak(jumlahCetak);
     }
 
     // untuk membaca data lama dan baru di database
-    public Kuitansi(String nomor_kuitansi, LocalDateTime tanggal_cetak,
-            String nama_penyetor, int jumlah_cetak) {
-        setNomorKuitansi(nomor_kuitansi);
-        setTanggalCetak(tanggal_cetak);
-        setNamaPenyetor(nama_penyetor);
-        setJumlahCetak(jumlah_cetak);
+    public Kuitansi(String nomorKuitansi, LocalDateTime tanggalCetak,
+            String namaPenyetor, int jumlahCetak) {
+        setNomorKuitansi(nomorKuitansi);
+        setTanggalCetak(tanggalCetak);
+        setNamaPenyetor(namaPenyetor);
+        setJumlahCetak(jumlahCetak);
     }
 
     public String getNomorKuitansi() {
-        return nomor_kuitansi;
+        return nomorKuitansi;
     }
 
     public LocalDateTime getTanggalCetak() {
-        return tanggal_cetak;
+        return tanggalCetak;
     }
 
     public String getNamaPenyetor() {
-        return nama_penyetor;
+        return namaPenyetor;
     }
 
     public int getJumlahCetak() {
-        return jumlah_cetak;
+        return jumlahCetak;
     }
 
-    public void setNomorKuitansi(String nomor_kuitansi) {
-        if (nomor_kuitansi == null || nomor_kuitansi.isBlank()) {
+    public void setNomorKuitansi(String nomorKuitansi) {
+        if (nomorKuitansi == null || nomorKuitansi.isBlank()) {
             throw new IllegalArgumentException("Nomor Kuitansi Tidak Boleh Kosong!");
         }
 
-        String nilai = nomor_kuitansi.trim();
+        String nilai = nomorKuitansi.trim();
 
         if (!nilai.matches("[A-Za-z0-9]{1,35}")) {
             throw new IllegalArgumentException("Nomor Kuitansi Hanya Boleh Huruf Atau Angka Maksimal 35 Karakter!");
         }
 
-        this.nomor_kuitansi = nilai;
+        this.nomorKuitansi = nilai;
     }
 
-    public void setTanggalCetak(LocalDateTime tanggal_cetak) {
-        if (tanggal_cetak == null) {
+    public void setTanggalCetak(LocalDateTime tanggalCetak) {
+        if (tanggalCetak == null) {
             throw new IllegalArgumentException("Tanggal Cetak Tidak Boleh Kosong!");
         }
 
-        this.tanggal_cetak = tanggal_cetak;
+        this.tanggalCetak = tanggalCetak;
     }
 
     public void setTanggalCetakSekarang() {
-        this.tanggal_cetak = LocalDateTime.now();
+        this.tanggalCetak = LocalDateTime.now();
     }
 
-    public void setNamaPenyetor(String nama_penyetor) {
-        if (nama_penyetor == null || nama_penyetor.isBlank()) {
+    public void setNamaPenyetor(String namaPenyetor) {
+        if (namaPenyetor == null || namaPenyetor.isBlank()) {
             throw new IllegalArgumentException("Nama Penyetor Tidak Boleh Kosong!");
         }
 
-        String nilai = nama_penyetor.trim();
+        String nilai = namaPenyetor.trim();
 
         if (nilai.length() > 120) {
             throw new IllegalArgumentException("Nama Penyetor Maksimal 120 Karakter!");
         }
 
-        this.nama_penyetor = nilai;
+        this.namaPenyetor = nilai;
     }
 
-    public void setJumlahCetak(int jumlah_cetak) {
-        if (jumlah_cetak <= 0) {
+    public void setJumlahCetak(int jumlahCetak) {
+        if (jumlahCetak <= 0) {
             throw new IllegalArgumentException("Jumlah Cetak Harus Lebih Dari 0!");
         }
 
-        this.jumlah_cetak = jumlah_cetak;
+        this.jumlahCetak = jumlahCetak;
     }
 
     @Override
     public String toString() {
-        return nomor_kuitansi + " - " + nama_penyetor;
+        return nomorKuitansi + " - " + namaPenyetor;
     }
 
     @Override
@@ -103,12 +103,12 @@ public class Kuitansi {
             return true;
         if (!(o instanceof Kuitansi other))
             return false;
-        return Objects.equals(nomor_kuitansi, other.nomor_kuitansi);
+        return Objects.equals(nomorKuitansi, other.nomorKuitansi);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(nomor_kuitansi);
+        return Objects.hashCode(nomorKuitansi);
     }
 
 }
