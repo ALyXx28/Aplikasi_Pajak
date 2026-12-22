@@ -55,7 +55,7 @@ public class JenisKendaraan {
 
     public void setBobot(BigDecimal bobot) {
         if (bobot == null || bobot.compareTo(BigDecimal.ZERO) < 0 || bobot.compareTo(BigDecimal.valueOf(100)) > 0) {
-            throw new IllegalArgumentException("Bobot Harus Antara 0 Sampai 100!");
+            throw new IllegalArgumentException("Bobot Tidak Boleh Kosong, Harus Antara 0 Sampai 100!");
         }
 
         if (bobot.stripTrailingZeros().scale() > 3) {

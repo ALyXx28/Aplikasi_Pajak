@@ -121,7 +121,7 @@ public class Njkb {
 
     public void setNilaiNjkb(BigDecimal nilaiNjkb) {
         if (nilaiNjkb == null || nilaiNjkb.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Nilai Njkb Harus Lebih Dari 0!");
+            throw new IllegalArgumentException("Nilai Njkb Tidak Boleh Kosong, Harus Lebih Dari 0!");
         }
 
         if (nilaiNjkb.stripTrailingZeros().scale() > 2) {
