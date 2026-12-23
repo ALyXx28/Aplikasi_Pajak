@@ -1,0 +1,77 @@
+Tugas Yang Belum Di Selesaikan!:
+
+Folder Model:
+1. Pembayaran.java (belum dibuat)
+2. Denda.java (belum dibuat)
+3. Kuitansi.java (kurang field relasi Pembayaran / kode_pembayaran setelah Pembayaran.java dibuat)
+
+Folder DAO:
+1. WajibPajakDao.java (masih class kosong, perlu diubah ke interface)
+2. PetugasDao.java
+3. MetodePembayaranDao.java
+4. WilayahDao.java
+5. JenisKendaraanDao.java
+6. NjkbDao.java
+7. TarifPajakDao.java
+8. ObjekPajakDao.java
+9. TagihanDao.java
+10. DendaDao.java
+11. PembayaranDao.java
+12. KuitansiDao.java
+
+Folder DAO/DAOImpl:
+1. WajibPajakDaoImpl.java
+2. PetugasDaoImpl.java
+3. MetodePembayaranDaoImpl.java
+4. WilayahDaoImpl.java
+5. JenisKendaraanDaoImpl.java
+6. NjkbDaoImpl.java
+7. TarifPajakDaoImpl.java
+8. ObjekPajakDaoImpl.java
+9. TagihanDaoImpl.java
+10. DendaDaoImpl.java
+11. PembayaranDaoImpl.java
+12. KuitansiDaoImpl.java
+
+Folder Controller & FXML (UI):
+1. Tampilan & controller saat ini (PrimaryController/primary.fxml, SecondaryController/secondary.fxml) masih template awal
+2. Halaman login & manajemen Petugas
+3. Halaman CRUD data master (WajibPajak, JenisPajak, JenisKendaraan, Wilayah, Njkb, TarifPajak, MetodePembayaran, ObjekPajak)
+4. Halaman Tagihan, Denda, Pembayaran, dan cetak Kuitansi
+
+Lain-lain:
+1. Password hashing untuk Petugas sebelum disimpan ke database (saat ini belum ada)
+2. Tambahkan `opens aplikasi.perpajakan.Model to javafx.base;` di module-info.java jika memakai PropertyValueFactory pada TableView
+3. Constructor tanpa ID (atau penanganan AUTO_INCREMENT) di Njkb.java dan TarifPajak.java untuk insert data baru ke database
+4. Terapkan perubahan skema DB (NOT NULL & UNIQUE KEY uq_tarif) ke database MySQL lokal jika database `perpajakan` sudah pernah dibuat (drop & buat ulang atau ALTER TABLE)
+5. Tambahkan unit test (src/test)
+
+---
+
+Tugas Yang Sudah Di Selesaikan!:
+
+Folder Model:
+1. ObjekPajak.java (Done - validasi warna nullable, noPolisi tanpa spasi/alphanumeric, typo & getter dirapikan)
+2. JenisPajak.java (Done)
+3. JenisKendaraan.java (Done - validasi bobot > 0)
+4. MetodePembayaran.java (Done)
+5. Wilayah.java (Done - typo & trim ganda dirapikan)
+6. WajibPajak.java (Done - noTelepon mendukung awalan '+' & trim ganda dirapikan)
+7. Petugas.java (Done - username hanya huruf & angka, password tidak di-trim, getter dirapikan)
+8. Njkb.java (Done - bug constructor, validasi tahun & cc, equals/hashCode diperbaiki)
+9. TarifPajak.java (Done - validasi tahun, pesan error, getter & equals/hashCode diperbaiki)
+10. Tagihan.java (Done - constructor, getter, setter, validasi, toString, equals/hashCode)
+11. Kuitansi.java (Sebagian - validasi nomor hanya huruf & angka, masih menunggu field relasi Pembayaran)
+
+Folder DAO:
+1. JenisPajakDao.java (Done)
+
+Folder DAO/DAOImpl:
+1. JenisPajakDaoImpl.java (Done - try-with-resources, validasi null/kosong & SQL dirapikan)
+
+Folder Database:
+1. DatabaseConnection.java (Done - 13 tabel, constraint NOT NULL & UNIQUE KEY uq_tarif, rename iniDatabase -> initDatabase)
+
+Utama:
+1. App.java (Done - memanggil initDatabase & menampilkan Alert jika koneksi/init DB gagal)
+2. Build Maven `mvn clean compile` berhasil tanpa error
