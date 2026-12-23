@@ -20,7 +20,7 @@ public class Petugas {
         setStatusAktif(statusAktif);
     }
 
-    public String getKodenip() {
+    public String getKodeNip() {
         return kodeNip;
     }
 
@@ -61,16 +61,16 @@ public class Petugas {
         String nilai = namaPetugas.trim();
 
         if (nilai.length() > 100) {
-            throw new IllegalArgumentException("Nama Petugas Makasimal 100 Karakter!");
+            throw new IllegalArgumentException("Nama Petugas Maksimal 100 Karakter!");
         }
 
         this.namaPetugas = nilai;
     }
 
     public void setUsername(String username) {
-        if (username == null || !username.trim().matches("[A-Za-z]{1,50}")) {
+        if (username == null || !username.trim().matches("[A-Za-z0-9]{1,50}")) {
             throw new IllegalArgumentException(
-                    "Username Tidak Boleh Kosong, Username Hanya boleh Huruf Maksimal 50 Karakter!");
+                    "Username Tidak Boleh Kosong, Hanya Boleh Huruf Atau Angka Maksimal 50 Karakter!");
         }
 
         this.username = username.trim();
@@ -81,13 +81,11 @@ public class Petugas {
             throw new IllegalArgumentException("Password Tidak Boleh Kosong!");
         }
 
-        String nilai = password.trim();
-
-        if (nilai.length() > 255) {
+        if (password.length() > 255) {
             throw new IllegalArgumentException("Password Maksimal 255 karakter!");
         }
 
-        this.password = nilai;
+        this.password = password;
 
     }
 

@@ -18,7 +18,7 @@ public class DatabaseConnection {
                         alamat TEXT NOT NULL,
                         no_telepon VARCHAR(20),
                         email VARCHAR(100),
-                        status_aktif TINYINT(1) DEFAULT 1,
+                        status_aktif TINYINT(1) NOT NULL DEFAULT 1,
                         tanggal_buat TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                     )
                     """,
@@ -28,7 +28,7 @@ public class DatabaseConnection {
                         kode_jenis VARCHAR(15) NOT NULL PRIMARY KEY,
                         nama_jp VARCHAR(100) NOT NULL,
                         deskripsi TEXT,
-                        status_aktif TINYINT(1) DEFAULT 1
+                        status_aktif TINYINT(1) NOT NULL DEFAULT 1
                     )
                     """,
 
@@ -39,7 +39,7 @@ public class DatabaseConnection {
                         username VARCHAR(50) NOT NULL UNIQUE,
                         password VARCHAR(255) NOT NULL,
                         role ENUM('ADMIN', 'OPERATOR', 'KASIR') NOT NULL,
-                        status_aktif TINYINT(1) DEFAULT 1
+                        status_aktif TINYINT(1) NOT NULL DEFAULT 1
                     )
                     """,
 
@@ -48,7 +48,7 @@ public class DatabaseConnection {
                         kode_metode VARCHAR(15) NOT NULL PRIMARY KEY,
                         nama_metode VARCHAR(60) NOT NULL,
                         keterangan VARCHAR(150),
-                        status_aktif TINYINT(1) DEFAULT 1
+                        status_aktif TINYINT(1) NOT NULL DEFAULT 1
                     )
                     """,
 
@@ -57,7 +57,7 @@ public class DatabaseConnection {
                         kode_wilayah VARCHAR(20) NOT NULL PRIMARY KEY,
                         nama_samsat VARCHAR(100) NOT NULL,
                         kabupaten_kota VARCHAR(80) NOT NULL,
-                        status_aktif TINYINT(1) DEFAULT 1
+                        status_aktif TINYINT(1) NOT NULL DEFAULT 1
                     )
                     """,
 
@@ -66,7 +66,7 @@ public class DatabaseConnection {
                         kode_jk VARCHAR(15) NOT NULL PRIMARY KEY,
                         nama_jk VARCHAR(60) NOT NULL,
                         bobot DECIMAL(6,3) NOT NULL DEFAULT 1.000,
-                        status_aktif TINYINT(1) DEFAULT 1
+                        status_aktif TINYINT(1) NOT NULL DEFAULT 1
                     )
                     """,
 
@@ -79,7 +79,7 @@ public class DatabaseConnection {
                         tahun_pembuatan SMALLINT NOT NULL,
                         kapasitas_cc INT NOT NULL,
                         nilai_njkb DECIMAL(15,2) NOT NULL,
-                        status_aktif TINYINT(1) DEFAULT 1,
+                        status_aktif TINYINT(1) NOT NULL DEFAULT 1,
                         UNIQUE KEY uq_njkb (merek, tipe, tahun_pembuatan),
                         FOREIGN KEY (kode_jk) REFERENCES jenis_kendaraan (kode_jk)
                     )
@@ -98,7 +98,8 @@ public class DatabaseConnection {
                         maksimal_bulan_denda INT NOT NULL DEFAULT 24,
                         kepemilikan_ke INT NOT NULL DEFAULT 1,
                         tahun_berlaku SMALLINT NOT NULL,
-                        status_aktif TINYINT(1) DEFAULT 1,
+                        status_aktif TINYINT(1) NOT NULL DEFAULT 1,
+                        UNIQUE KEY uq_tarif (kode_jenis, kode_jk, kepemilikan_ke, tahun_berlaku),
                         FOREIGN KEY (kode_jenis) REFERENCES jenis_pajak (kode_jenis),
                         FOREIGN KEY (kode_jk) REFERENCES jenis_kendaraan (kode_jk)
                     )
@@ -115,7 +116,7 @@ public class DatabaseConnection {
                         no_mesin VARCHAR(30) NOT NULL UNIQUE,
                         warna VARCHAR(40),
                         kepemilikan_ke INT NOT NULL DEFAULT 1,
-                        status_objek ENUM('AKTIF', 'NONAKTIF', 'DIJUAL', 'HILANG', 'BLOKIR', 'HAPUS') DEFAULT 'AKTIF',
+                        status_objek ENUM('AKTIF', 'NONAKTIF', 'DIJUAL', 'HILANG', 'BLOKIR', 'HAPUS') NOT NULL DEFAULT 'AKTIF',
                         FOREIGN KEY (npwp_nik) REFERENCES wajib_pajak (npwp_nik),
                         FOREIGN KEY (kode_jenis) REFERENCES jenis_pajak (kode_jenis),
                         FOREIGN KEY (kode_wilayah) REFERENCES wilayah (kode_wilayah),
@@ -153,7 +154,7 @@ public class DatabaseConnection {
                         persentase_denda DECIMAL(6,4) NOT NULL DEFAULT 0.0000,
                         nominal_denda DECIMAL(15,2) NOT NULL DEFAULT 0.00,
                         tanggal_dihitung DATE NOT NULL,
-                        status_denda ENUM('AKTIF', 'DIBAYAR', 'DIHAPUS') DEFAULT 'AKTIF',
+                        status_denda ENUM('AKTIF', 'DIBAYAR', 'DIHAPUS') NOT NULL DEFAULT 'AKTIF',
                         FOREIGN KEY (nomor_tagihan) REFERENCES tagihan (nomor_tagihan)
                     )
                     """,
@@ -167,7 +168,7 @@ public class DatabaseConnection {
                         tanggal_bayar DATETIME NOT NULL,
                         jumlah_bayar DECIMAL(15,2) NOT NULL,
                         nomor_referensi_bank VARCHAR(60),
-                        status_pembayaran ENUM('BERHASIL', 'PENDING', 'BATAL') DEFAULT 'BERHASIL',
+                        status_pembayaran ENUM('BERHASIL', 'PENDING', 'BATAL') NOT NULL DEFAULT 'BERHASIL',
                         FOREIGN KEY (nomor_tagihan) REFERENCES tagihan (nomor_tagihan),
                         FOREIGN KEY (kode_nip) REFERENCES petugas (kode_nip),
                         FOREIGN KEY (kode_metode) REFERENCES metode_pembayaran (kode_metode)
@@ -180,13 +181,13 @@ public class DatabaseConnection {
                         kode_pembayaran VARCHAR(35) NOT NULL UNIQUE,
                         tanggal_cetak DATETIME NOT NULL,
                         nama_penyetor VARCHAR(120) NOT NULL,
-                        jumlah_cetak INT DEFAULT 1,
+                        jumlah_cetak INT NOT NULL DEFAULT 1,
                         FOREIGN KEY (kode_pembayaran) REFERENCES pembayaran (kode_pembayaran)
                     )
                     """
     };
 
-    public static void iniDatabase() throws SQLException {
+    public static void initDatabase() throws SQLException {
         try (Connection conn = DriverManager.getConnection(BaseUrl, User, Password);
                 Statement st = conn.createStatement()) {
             st.executeUpdate("CREATE DATABASE IF NOT EXISTS perpajakan CHARACTER SET utf8mb4");

@@ -28,7 +28,7 @@ public class ObjekPajak {
         setStatusObjek(statusObjek);
     }
 
-    public String getNopolisi() {
+    public String getNoPolisi() {
         return noPolisi;
     }
 
@@ -69,12 +69,19 @@ public class ObjekPajak {
     }
 
     public void setNoPolisi(String noPolisi) {
-        if (noPolisi == null || !noPolisi.trim().matches("[A-Za-z0-9]{1,12}")) {
+        if (noPolisi == null || noPolisi.isBlank()) {
             throw new IllegalArgumentException(
                     "No Polisi Tidak Boleh Kosong, Hanya Boleh Huruf Atau Angka Maksimal 12 Karakter!");
         }
 
-        this.noPolisi = noPolisi.trim();
+        String nilai = noPolisi.trim();
+
+        if (!nilai.matches("[A-Za-z0-9]{1,12}")) {
+            throw new IllegalArgumentException(
+                    "No Polisi Tidak Boleh Kosong, Hanya Boleh Huruf Atau Angka Maksimal 12 Karakter!");
+        }
+
+        this.noPolisi = nilai;
     }
 
     public void setNpwpNik(WajibPajak npwpNik) {
@@ -111,7 +118,7 @@ public class ObjekPajak {
     public void setNoRangka(String noRangka) {
         if (noRangka == null || !noRangka.trim().matches("[A-Za-z0-9]{1,30}")) {
             throw new IllegalArgumentException(
-                    "No Rangka Tidak Boleh Kosong, Hanya Boleh Hurud Dan Angka Maksimal 30 Karakter!");
+                    "No Rangka Tidak Boleh Kosong, Hanya Boleh Huruf Dan Angka Maksimal 30 Karakter!");
         }
 
         this.noRangka = noRangka.trim();
@@ -127,17 +134,24 @@ public class ObjekPajak {
     }
 
     public void setWarna(String warna) {
-        if (warna == null || warna.trim().length() > 40 || !warna.trim().matches("[A-Za-z]+( [A-Za-z]+)*")) {
-            throw new IllegalArgumentException(
-                    "Warna Tidak Boleh Kosong, Hanya Boleh Huruf Dan Spasi Maksimal 40 Karakter!");
+        if (warna == null || warna.isBlank()) {
+            this.warna = null;
+            return;
         }
 
-        this.warna = warna.trim();
+        String nilai = warna.trim();
+
+        if (nilai.length() > 40 || !nilai.matches("[A-Za-z]+([/][A-Za-z]+)*")) {
+            throw new IllegalArgumentException(
+                    "Warna Hanya Boleh Huruf Atau '/' Maksimal 40 Karakter!");
+        }
+
+        this.warna = nilai;
     }
 
     public void setKepemilikanKe(int kepemilikanKe) {
         if (kepemilikanKe <= 0) {
-            throw new IllegalArgumentException("Kepemilikan Tidak Boleh 0!");
+            throw new IllegalArgumentException("Kepemilikan Harus Lebih Dari 0!");
         }
 
         this.kepemilikanKe = kepemilikanKe;

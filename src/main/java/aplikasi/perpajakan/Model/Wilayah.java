@@ -38,7 +38,7 @@ public class Wilayah {
 
         String nilai = kodeWilayah.trim();
 
-        if (!nilai.trim().matches("[A-Za-z0-9]{1,20}")) {
+        if (!nilai.matches("[A-Za-z0-9]{1,20}")) {
             throw new IllegalArgumentException("Kode Wilayah Hanya Boleh Huruf Atau Angka Maksimal Karakter 20!");
         }
 
@@ -55,7 +55,7 @@ public class Wilayah {
 
     public void setKabupatenKota(String kabupatenKota) {
         if (kabupatenKota == null || kabupatenKota.isBlank() || kabupatenKota.trim().length() > 80) {
-            throw new IllegalArgumentException("Kabupaten Kota Tidak Boleh Kosong, Makasimal 80 Katakter!");
+            throw new IllegalArgumentException("Kabupaten Kota Tidak Boleh Kosong, Maksimal 80 Karakter!");
         }
 
         this.kabupatenKota = kabupatenKota.trim();

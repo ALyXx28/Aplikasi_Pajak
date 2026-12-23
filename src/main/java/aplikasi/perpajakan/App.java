@@ -6,6 +6,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 /**
@@ -14,13 +15,15 @@ import javafx.stage.Stage;
 public class App extends Application {
 
     private static Scene scene;
+    private static String dbErrorMessage;
 
     @Override
     public void init() {
         try {
-            DatabaseConnection.iniDatabase();
+            DatabaseConnection.initDatabase();
         } catch (Exception e) {
             e.printStackTrace();
+            dbErrorMessage = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
         }
     }
 
@@ -30,6 +33,15 @@ public class App extends Application {
         stage.setTitle("Aplikasi Perpajakan");
         stage.setScene(scene);
         stage.show();
+
+        if (dbErrorMessage != null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Kesalahan Database");
+            alert.setHeaderText("Gagal menghubungkan atau menginisialisasi database");
+            alert.setContentText(dbErrorMessage);
+            alert.initOwner(stage);
+            alert.showAndWait();
+        }
     }
 
     public static void setRoot(String fxml) throws IOException {

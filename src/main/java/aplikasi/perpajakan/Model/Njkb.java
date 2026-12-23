@@ -3,7 +3,6 @@ package aplikasi.perpajakan.Model;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Year;
-import java.util.Objects;
 
 public class Njkb {
     private int idNjkb;
@@ -15,14 +14,14 @@ public class Njkb {
     private BigDecimal nilaiNjkb;
     private byte statusAktif;
 
-    public Njkb(int idNkjb, JenisKendaraan kodeJk, String merek, String tipe, Short tahunPembuatan, String kapasitasCc,
+    public Njkb(int idNjkb, JenisKendaraan kodeJk, String merek, String tipe, short tahunPembuatan, int kapasitasCc,
             BigDecimal nilaiNjkb, byte statusAktif) {
-        setIdNjkb(statusAktif);
+        setIdNjkb(idNjkb);
         setKodeJk(kodeJk);
         setMerek(merek);
         setTipe(tipe);
-        setTahunPembuatan(statusAktif);
-        setKapasitasCc(statusAktif);
+        setTahunPembuatan(tahunPembuatan);
+        setKapasitasCc(kapasitasCc);
         setNilaiNjkb(nilaiNjkb);
         setStatusAktif(statusAktif);
     }
@@ -61,7 +60,7 @@ public class Njkb {
 
     public void setIdNjkb(int idNjkb) {
         if (idNjkb <= 0) {
-            throw new IllegalArgumentException("Id Njkb Tidak Boleh Negatif!");
+            throw new IllegalArgumentException("Id Njkb Harus Lebih Dari 0!");
         }
 
         this.idNjkb = idNjkb;
@@ -104,19 +103,18 @@ public class Njkb {
     }
 
     public void setTahunPembuatan(short tahunPembuatan) {
-        if (tahunPembuatan >= 1900 && tahunPembuatan <= Year.now().getValue()) {
-            this.tahunPembuatan = tahunPembuatan;
-        } else {
-            System.out.println("Tahun Pembuatan Tidak Valid!");
+        if (tahunPembuatan < 1900 || tahunPembuatan > Year.now().getValue()) {
+            throw new IllegalArgumentException(
+                    "Tahun Pembuatan Tidak Boleh Di Bawah 1900 Atau Dari Masa Depan!");
         }
+        this.tahunPembuatan = tahunPembuatan;
     }
 
     public void setKapasitasCc(int kapasitasCc) {
-        if (kapasitasCc > 0) {
-            this.kapasitasCc = kapasitasCc;
-        } else {
-            System.out.println("Kapasitas Cc Harus Lebih Dari 0!");
+        if (kapasitasCc <= 0) {
+            throw new IllegalArgumentException("Kapasitas Cc Harus Lebih Dari 0!");
         }
+        this.kapasitasCc = kapasitasCc;
     }
 
     public void setNilaiNjkb(BigDecimal nilaiNjkb) {
@@ -156,11 +154,11 @@ public class Njkb {
             return true;
         if (!(o instanceof Njkb other))
             return false;
-        return Objects.equals(nilaiNjkb, other.nilaiNjkb);
+        return idNjkb == other.idNjkb;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(nilaiNjkb);
+        return Integer.hashCode(idNjkb);
     }
 }

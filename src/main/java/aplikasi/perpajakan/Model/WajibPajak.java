@@ -86,8 +86,8 @@ public class WajibPajak {
 
         String nilai = jenisWp.trim().toUpperCase();
 
-        if (!nilai.trim().equals("PERORANGAN") && !nilai.equals("BADAN")
-                && !nilai.trim().equals("INSTANSI_PEMERINTAH")) {
+        if (!nilai.equals("PERORANGAN") && !nilai.equals("BADAN")
+                && !nilai.equals("INSTANSI_PEMERINTAH")) {
             throw new IllegalArgumentException("Jenis Wp Hanya Boleh PERORANGAN, BADAN Atau INSTANSI PEMERINTAH!");
         }
 
@@ -125,8 +125,8 @@ public class WajibPajak {
 
         String nilai = noTelepon.trim();
 
-        if (!nilai.matches("[0-9]{1,20}")) {
-            throw new IllegalArgumentException("No Telepon Hanya Angka Maksimal 20 Karakter!");
+        if (nilai.length() > 20 || !nilai.matches("\\+?[0-9]+")) {
+            throw new IllegalArgumentException("No Telepon Hanya Angka (Boleh Diawali '+') Maksimal 20 Karakter!");
         }
 
         this.noTelepon = nilai;
