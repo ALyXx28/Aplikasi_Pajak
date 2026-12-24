@@ -3,6 +3,7 @@ package aplikasi.perpajakan.Model;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 
 public class Pembayaran {
@@ -17,7 +18,7 @@ public class Pembayaran {
 
     // Untuk Input Data Baru Di Database
     public Pembayaran(String kodePembayaran, Tagihan nomorTagihan, Petugas kodeNip, MetodePembayaran kodeMetode,
-            BigDecimal jumlahBayar, String nomorReferensiBank, String statusPembayaran) {
+            BigDecimal jumlahBayar, String nomorReferensiBank) {
         setKodePembayaran(kodePembayaran);
         setNomorTagihan(nomorTagihan);
         setKodeNip(kodeNip);
@@ -25,7 +26,7 @@ public class Pembayaran {
         setTanggalBayarSekarang();
         setJumlahBayar(jumlahBayar);
         setNomorReferensiBank(nomorReferensiBank);
-        setStatusPembayaran(statusPembayaran);
+        setStatusPembayaran("BERHASIL");
     }
 
     // Untuk Membaca Data Lama Dan Baru Di Database
@@ -122,7 +123,7 @@ public class Pembayaran {
     }
 
     public void setTanggalBayarSekarang() {
-        this.tanggalBayar = LocalDateTime.now();
+        this.tanggalBayar = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
     }
 
     public void setJumlahBayar(BigDecimal jumlahBayar) {

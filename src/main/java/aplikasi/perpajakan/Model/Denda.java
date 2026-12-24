@@ -12,24 +12,15 @@ public class Denda {
     private LocalDate tanggalJatuhTempo;
     private String statusDenda;
 
-    // Untuk Input Data Baru Di Database (ID AUTO_INCREMENT, tanggal jatuh tempo hari ini)
+    // Untuk Input Data Baru Di Database (ID AUTO_INCREMENT, tanggal jatuh tempo
+    // ditentukan)
     public Denda(Tagihan nomorTagihan, BigDecimal persentaseDenda,
-            BigDecimal nominalDenda, String statusDenda) {
-        setNomorTagihan(nomorTagihan);
-        setPersentaseDenda(persentaseDenda);
-        setNominalDenda(nominalDenda);
-        setTanggalJatuhTempoSekarang();
-        setStatusDenda(statusDenda);
-    }
-
-    // Untuk Input Data Baru Di Database (ID AUTO_INCREMENT, tanggal jatuh tempo ditentukan)
-    public Denda(Tagihan nomorTagihan, BigDecimal persentaseDenda,
-            BigDecimal nominalDenda, LocalDate tanggalJatuhTempo, String statusDenda) {
+            BigDecimal nominalDenda, LocalDate tanggalJatuhTempo) {
         setNomorTagihan(nomorTagihan);
         setPersentaseDenda(persentaseDenda);
         setNominalDenda(nominalDenda);
         setTanggalJatuhTempo(tanggalJatuhTempo);
-        setStatusDenda(statusDenda);
+        setStatusDenda("AKTIF");
     }
 
     // Untuk Membaca Data Lama Dan Baru Di Database
@@ -125,10 +116,6 @@ public class Denda {
         }
 
         this.tanggalJatuhTempo = tanggalJatuhTempo;
-    }
-
-    public void setTanggalJatuhTempoSekarang() {
-        this.tanggalJatuhTempo = LocalDate.now();
     }
 
     public void setStatusDenda(String statusDenda) {

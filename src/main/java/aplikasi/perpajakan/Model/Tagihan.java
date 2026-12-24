@@ -22,6 +22,28 @@ public class Tagihan {
     private BigDecimal totalTagihan;
     private String statusTagihan;
 
+    // Untuk Input Data Baru Di Database
+    public Tagihan(String nomorTagihan, ObjekPajak noPolisi, TarifPajak idTarif,
+            LocalDate tanggalJatuhTempo, BigDecimal nilaiNjkb, BigDecimal bobot,
+            BigDecimal pkb, BigDecimal swdkllj, BigDecimal biayaAdmin,
+            BigDecimal totalTagihan) {
+        setNomorTagihan(nomorTagihan);
+        setNoPolisi(noPolisi);
+        setIdTarif(idTarif);
+        setTanggalTerbitSekarang();
+        setTanggalJatuhTempo(tanggalJatuhTempo);
+        setTahunPajakSekarang(tanggalJatuhTempo);
+        setNilaiNjkb(nilaiNjkb);
+        setBobot(bobot);
+        setPkb(pkb);
+        setSwdkllj(swdkllj);
+        setBiayaAdmin(biayaAdmin);
+        setTotalDenda(BigDecimal.ZERO);
+        setTotalTagihan(totalTagihan);
+        setStatusTagihan("BELUM_BAYAR");
+    }
+
+    // Untuk Membaca Data Lama Dan Baru Di Database
     public Tagihan(String nomorTagihan, ObjekPajak noPolisi, TarifPajak idTarif, short tahunPajak,
             LocalDate tanggalTerbit, LocalDate tanggalJatuhTempo, BigDecimal nilaiNjkb, BigDecimal bobot,
             BigDecimal pkb, BigDecimal swdkllj, BigDecimal biayaAdmin, BigDecimal totalDenda, BigDecimal totalTagihan,
@@ -137,6 +159,10 @@ public class Tagihan {
         this.tahunPajak = tahunPajak;
     }
 
+    public void setTahunPajakSekarang(LocalDate tanggalJatuhTempo) {
+        setTahunPajak((short) tanggalJatuhTempo.getYear());
+    }
+
     public void setTanggalTerbit(LocalDate tanggalTerbit) {
         if (tanggalTerbit == null) {
             throw new IllegalArgumentException("Tanggal Terbit Tidak Boleh Kosong!");
@@ -147,6 +173,10 @@ public class Tagihan {
         }
 
         this.tanggalTerbit = tanggalTerbit;
+    }
+
+    public void setTanggalTerbitSekarang() {
+        this.tanggalTerbit = LocalDate.now();
     }
 
     public void setTanggalJatuhTempo(LocalDate tanggalJatuhTempo) {

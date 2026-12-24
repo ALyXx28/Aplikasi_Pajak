@@ -14,6 +14,22 @@ public class ObjekPajak {
     private int kepemilikanKe;
     private String statusObjek;
 
+    // Untuk Input Data Baru Di Database
+    public ObjekPajak(String noPolisi, WajibPajak npwpNik, JenisPajak kodeJenis, Wilayah kodeWilayah, Njkb Idnjkb,
+            String noRangka, String noMesin, String warna, int kepemilikanKe) {
+        setNoPolisi(noPolisi);
+        setNpwpNik(npwpNik);
+        setKodeJenis(kodeJenis);
+        setKodeWilayah(kodeWilayah);
+        setIdNjkb(Idnjkb);
+        setNoRangka(noRangka);
+        setNoMesin(noMesin);
+        setWarna(warna);
+        setKepemilikanKe(kepemilikanKe);
+        setStatusObjek("AKTIF");
+    }
+
+    // Untuk Membaca Data Lama Dan Baru Di Database
     public ObjekPajak(String noPolisi, WajibPajak npwpNik, JenisPajak kodeJenis, Wilayah kodeWilayah, Njkb Idnjkb,
             String noRangka, String noMesin, String warna, int kepemilikanKe, String statusObjek) {
         setNoPolisi(noPolisi);
@@ -175,7 +191,7 @@ public class ObjekPajak {
 
     @Override
     public String toString() {
-        return noPolisi + " - " + warna + " - " + statusObjek;
+        return noPolisi + " - " + Objects.toString(warna, "Tanpa Warna") + " - " + statusObjek;
     }
 
     @Override
