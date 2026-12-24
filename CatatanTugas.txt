@@ -1,9 +1,7 @@
 Tugas Yang Belum Di Selesaikan!:
 
 Folder Model:
-1. Pembayaran.java (belum dibuat)
-2. Denda.java (belum dibuat)
-3. Kuitansi.java (kurang field relasi Pembayaran / kode_pembayaran setelah Pembayaran.java dibuat)
+(Semua model sudah selesai)
 
 Folder DAO:
 1. WajibPajakDao.java (masih class kosong, perlu diubah ke interface)
@@ -42,26 +40,27 @@ Folder Controller & FXML (UI):
 Lain-lain:
 1. Password hashing untuk Petugas sebelum disimpan ke database (saat ini belum ada)
 2. Tambahkan `opens aplikasi.perpajakan.Model to javafx.base;` di module-info.java jika memakai PropertyValueFactory pada TableView
-3. Constructor tanpa ID (atau penanganan AUTO_INCREMENT) di Njkb.java dan TarifPajak.java untuk insert data baru ke database
-4. Terapkan perubahan skema DB (NOT NULL & UNIQUE KEY uq_tarif) ke database MySQL lokal jika database `perpajakan` sudah pernah dibuat (drop & buat ulang atau ALTER TABLE)
-5. Tambahkan unit test (src/test)
+3. Terapkan perubahan skema DB (NOT NULL & UNIQUE KEY uq_tarif) ke database MySQL lokal jika database `perpajakan` sudah pernah dibuat (drop & buat ulang atau ALTER TABLE)
+4. Tambahkan unit test (src/test)
 
 ---
 
 Tugas Yang Sudah Di Selesaikan!:
 
 Folder Model:
-1. ObjekPajak.java (Done - validasi warna nullable, noPolisi tanpa spasi/alphanumeric, typo & getter dirapikan)
+1. ObjekPajak.java (Done - validasi warna huruf & spasi saja, noPolisi tanpa spasi/alphanumeric, typo & getter dirapikan)
 2. JenisPajak.java (Done)
 3. JenisKendaraan.java (Done - validasi bobot > 0)
-4. MetodePembayaran.java (Done)
-5. Wilayah.java (Done - typo & trim ganda dirapikan)
-6. WajibPajak.java (Done - noTelepon mendukung awalan '+' & trim ganda dirapikan)
-7. Petugas.java (Done - username hanya huruf & angka, password tidak di-trim, getter dirapikan)
-8. Njkb.java (Done - bug constructor, validasi tahun & cc, equals/hashCode diperbaiki)
-9. TarifPajak.java (Done - validasi tahun, pesan error, getter & equals/hashCode diperbaiki)
+4. MetodePembayaran.java (Done - typo pesan error diperbaiki)
+5. Wilayah.java (Done - typo pesan error & trim ganda dirapikan)
+6. WajibPajak.java (Done - noTelepon mendukung awalan '+', regex email diperketat & trim ganda dirapikan)
+7. Petugas.java (Done - username huruf, angka & spasi saja, password tidak di-trim, getter dirapikan)
+8. Njkb.java (Done - constructor tanpa ID & ID >= 0 untuk AUTO_INCREMENT, typo pesan error, validasi tahun & cc, equals/hashCode diperbaiki)
+9. TarifPajak.java (Done - constructor tanpa ID & ID >= 0 untuk AUTO_INCREMENT, validasi tahun, pesan error, getter & equals/hashCode diperbaiki)
 10. Tagihan.java (Done - constructor, getter, setter, validasi, toString, equals/hashCode)
-11. Kuitansi.java (Sebagian - validasi nomor hanya huruf & angka, masih menunggu field relasi Pembayaran)
+11. Pembayaran.java (Done - bug constructor ke-2 lupa setJumlahBayar diperbaiki, typo pesan error diperbaiki)
+12. Kuitansi.java (Done - validasi nomor hanya huruf & angka, relasi Pembayaran kodePembayaran sudah ada)
+13. Denda.java (Done - constructor tanpa ID & ID >= 0 untuk AUTO_INCREMENT, getter/setter getNominalDenda/setNominalDenda, typo pesan error & equals/hashCode diperbaiki)
 
 Folder DAO:
 1. JenisPajakDao.java (Done)

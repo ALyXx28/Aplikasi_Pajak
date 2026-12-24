@@ -6,24 +6,26 @@ import java.util.Objects;
 public class Kuitansi {
     private String nomorKuitansi;
     private LocalDateTime tanggalCetak;
-    // JANGAN LUPA TAMBA MODEL PEMBAYARAN KURANG SATU!!!!!!!
+    private Pembayaran kodePembayaran;
     private String namaPenyetor;
     private int jumlahCetak;
 
     // untuk input data baru di database
-    public Kuitansi(String nomorKuitansi,
+    public Kuitansi(String nomorKuitansi, Pembayaran kodePembayaran,
             String namaPenyetor, int jumlahCetak) {
         setNomorKuitansi(nomorKuitansi);
         setTanggalCetakSekarang();
+        setKodePembayaran(kodePembayaran);
         setNamaPenyetor(namaPenyetor);
         setJumlahCetak(jumlahCetak);
     }
 
     // untuk membaca data lama dan baru di database
     public Kuitansi(String nomorKuitansi, LocalDateTime tanggalCetak,
-            String namaPenyetor, int jumlahCetak) {
+            Pembayaran kodePembayaran, String namaPenyetor, int jumlahCetak) {
         setNomorKuitansi(nomorKuitansi);
         setTanggalCetak(tanggalCetak);
+        setKodePembayaran(kodePembayaran);
         setNamaPenyetor(namaPenyetor);
         setJumlahCetak(jumlahCetak);
     }
@@ -34,6 +36,10 @@ public class Kuitansi {
 
     public LocalDateTime getTanggalCetak() {
         return tanggalCetak;
+    }
+
+    public Pembayaran getKodePembayaran() {
+        return kodePembayaran;
     }
 
     public String getNamaPenyetor() {
@@ -68,6 +74,14 @@ public class Kuitansi {
 
     public void setTanggalCetakSekarang() {
         this.tanggalCetak = LocalDateTime.now();
+    }
+
+    public void setKodePembayaran(Pembayaran kodePembayaran) {
+        if (kodePembayaran == null) {
+            throw new IllegalArgumentException("Kode Pembayaran Tidak Boleh Kosong!");
+        }
+
+        this.kodePembayaran = kodePembayaran;
     }
 
     public void setNamaPenyetor(String namaPenyetor) {

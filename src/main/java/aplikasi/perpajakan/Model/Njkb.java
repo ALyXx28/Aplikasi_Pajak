@@ -14,6 +14,19 @@ public class Njkb {
     private BigDecimal nilaiNjkb;
     private byte statusAktif;
 
+    // Untuk Input Data Baru Di Database (ID AUTO_INCREMENT)
+    public Njkb(JenisKendaraan kodeJk, String merek, String tipe, short tahunPembuatan, int kapasitasCc,
+            BigDecimal nilaiNjkb, byte statusAktif) {
+        setKodeJk(kodeJk);
+        setMerek(merek);
+        setTipe(tipe);
+        setTahunPembuatan(tahunPembuatan);
+        setKapasitasCc(kapasitasCc);
+        setNilaiNjkb(nilaiNjkb);
+        setStatusAktif(statusAktif);
+    }
+
+    // Untuk Membaca Data Dari Database
     public Njkb(int idNjkb, JenisKendaraan kodeJk, String merek, String tipe, short tahunPembuatan, int kapasitasCc,
             BigDecimal nilaiNjkb, byte statusAktif) {
         setIdNjkb(idNjkb);
@@ -59,8 +72,8 @@ public class Njkb {
     }
 
     public void setIdNjkb(int idNjkb) {
-        if (idNjkb <= 0) {
-            throw new IllegalArgumentException("Id Njkb Harus Lebih Dari 0!");
+        if (idNjkb < 0) {
+            throw new IllegalArgumentException("Id Njkb Tidak Boleh Negatif!");
         }
 
         this.idNjkb = idNjkb;
@@ -96,7 +109,7 @@ public class Njkb {
         String nilai = tipe.trim();
 
         if (nilai.length() > 120) {
-            throw new IllegalArgumentException("Nilai Hanya maksimal 120 Karakter!");
+            throw new IllegalArgumentException("Tipe Maksimal 120 Karakter!");
         }
 
         this.tipe = nilai;
@@ -154,11 +167,11 @@ public class Njkb {
             return true;
         if (!(o instanceof Njkb other))
             return false;
-        return idNjkb == other.idNjkb;
+        return idNjkb != 0 && idNjkb == other.idNjkb;
     }
 
     @Override
     public int hashCode() {
-        return Integer.hashCode(idNjkb);
+        return getClass().hashCode();
     }
 }

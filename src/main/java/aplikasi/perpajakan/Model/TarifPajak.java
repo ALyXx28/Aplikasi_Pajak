@@ -18,6 +18,25 @@ public class TarifPajak {
     private short tahunBerlaku;
     private byte statusAktif;
 
+    // Untuk Input Data Baru Di Database (ID AUTO_INCREMENT)
+    public TarifPajak(JenisPajak kodeJenis, JenisKendaraan kodeJk, String namaTarif,
+            BigDecimal persentasePkb, BigDecimal nominalSwdkllj, BigDecimal biayaAdmin,
+            BigDecimal persentaseDendaBulanan, int maksimalBulanDenda, int kepemilikanKe, short tahunBerlaku,
+            byte statusAktif) {
+        setKodeJenis(kodeJenis);
+        setKodeJk(kodeJk);
+        setNamaTarif(namaTarif);
+        setPersentasePkb(persentasePkb);
+        setNominalSwdkllj(nominalSwdkllj);
+        setBiayaAdmin(biayaAdmin);
+        setPersentaseDendaBulanan(persentaseDendaBulanan);
+        setMaksimalBulanDenda(maksimalBulanDenda);
+        setKepemilikanKe(kepemilikanKe);
+        setTahunBerlaku(tahunBerlaku);
+        setStatusAktif(statusAktif);
+    }
+
+    // Untuk Membaca Data Dari Database
     public TarifPajak(int idTarif, JenisPajak kodeJenis, JenisKendaraan kodeJk, String namaTarif,
             BigDecimal persentasePkb, BigDecimal nominalSwdkllj, BigDecimal biayaAdmin,
             BigDecimal persentaseDendaBulanan, int maksimalBulanDenda, int kepemilikanKe, short tahunBerlaku,
@@ -85,8 +104,8 @@ public class TarifPajak {
     }
 
     public void setIdTarif(int idTarif) {
-        if (idTarif <= 0) {
-            throw new IllegalArgumentException("Id Tarif Tidak Boleh 0/Negatif!");
+        if (idTarif < 0) {
+            throw new IllegalArgumentException("Id Tarif Tidak Boleh Negatif!");
         }
 
         this.idTarif = idTarif;
@@ -232,11 +251,13 @@ public class TarifPajak {
             return true;
         if (!(o instanceof TarifPajak other))
             return false;
+        if (idTarif == 0 || other.idTarif == 0)
+            return false;
         return idTarif == other.idTarif;
     }
 
     @Override
     public int hashCode() {
-        return Integer.hashCode(idTarif);
+        return idTarif == 0 ? System.identityHashCode(this) : Integer.hashCode(idTarif);
     }
 }

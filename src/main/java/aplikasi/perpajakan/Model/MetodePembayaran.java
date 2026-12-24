@@ -37,7 +37,7 @@ public class MetodePembayaran {
         }
 
         if (!kodeMetode.trim().matches("[A-Za-z0-9]{1,15}")) {
-            throw new IllegalArgumentException("Kode Metode Hanya Huruf Atau Angka Maksimal Karakter 15!");
+            throw new IllegalArgumentException("Kode Metode Hanya Huruf Atau Angka Maksimal 15 Karakter!");
         }
 
         this.kodeMetode = kodeMetode.trim();

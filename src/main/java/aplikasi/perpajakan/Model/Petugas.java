@@ -68,12 +68,19 @@ public class Petugas {
     }
 
     public void setUsername(String username) {
-        if (username == null || !username.trim().matches("[A-Za-z0-9]{1,50}")) {
+        if (username == null || username.isBlank()) {
             throw new IllegalArgumentException(
-                    "Username Tidak Boleh Kosong, Hanya Boleh Huruf Atau Angka Maksimal 50 Karakter!");
+                    "Username Tidak Boleh Kosong, Hanya Boleh Huruf, Angka Dan Spasi Maksimal 50 Karakter!");
         }
 
-        this.username = username.trim();
+        String nilai = username.trim();
+
+        if (nilai.length() > 50 || !nilai.matches("[A-Za-z0-9]+( [A-Za-z0-9]+)*")) {
+            throw new IllegalArgumentException(
+                    "Username Tidak Boleh Kosong, Hanya Boleh Huruf, Angka Dan Spasi Maksimal 50 Karakter!");
+        }
+
+        this.username = nilai;
     }
 
     public void setPassword(String password) {

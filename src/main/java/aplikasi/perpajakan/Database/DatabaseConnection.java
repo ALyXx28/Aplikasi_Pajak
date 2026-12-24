@@ -150,10 +150,9 @@ public class DatabaseConnection {
                     CREATE TABLE IF NOT EXISTS denda (
                         id_denda INT AUTO_INCREMENT PRIMARY KEY,
                         nomor_tagihan VARCHAR(35) NOT NULL,
-                        jumlah_bulan_telat INT NOT NULL DEFAULT 0,
                         persentase_denda DECIMAL(6,4) NOT NULL DEFAULT 0.0000,
                         nominal_denda DECIMAL(15,2) NOT NULL DEFAULT 0.00,
-                        tanggal_dihitung DATE NOT NULL,
+                        tanggal_jatuh_tempo DATE NOT NULL,
                         status_denda ENUM('AKTIF', 'DIBAYAR', 'DIHAPUS') NOT NULL DEFAULT 'AKTIF',
                         FOREIGN KEY (nomor_tagihan) REFERENCES tagihan (nomor_tagihan)
                     )

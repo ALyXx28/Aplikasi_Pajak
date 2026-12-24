@@ -144,7 +144,7 @@ public class WajibPajak {
             throw new IllegalArgumentException("Email Maksimal 100 Karakter!");
         }
 
-        if (!nilai.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
+        if (!nilai.matches("^[A-Za-z0-9]+([._%+-][A-Za-z0-9]+)*@[A-Za-z0-9]+(-[A-Za-z0-9]+)*(\\.[A-Za-z0-9]+(-[A-Za-z0-9]+)*)*\\.[A-Za-z]{2,}$")) {
             throw new IllegalArgumentException("Format Email Tidak Valid!");
         }
 

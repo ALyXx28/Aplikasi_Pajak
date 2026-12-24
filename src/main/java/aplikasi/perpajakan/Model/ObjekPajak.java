@@ -141,9 +141,9 @@ public class ObjekPajak {
 
         String nilai = warna.trim();
 
-        if (nilai.length() > 40 || !nilai.matches("[A-Za-z]+([/][A-Za-z]+)*")) {
+        if (nilai.length() > 40 || !nilai.matches("[A-Za-z]+( [A-Za-z]+)*")) {
             throw new IllegalArgumentException(
-                    "Warna Hanya Boleh Huruf Atau '/' Maksimal 40 Karakter!");
+                    "Warna Hanya Boleh Huruf Dan Spasi Maksimal 40 Karakter!");
         }
 
         this.warna = nilai;

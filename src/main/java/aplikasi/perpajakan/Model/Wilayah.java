@@ -39,7 +39,7 @@ public class Wilayah {
         String nilai = kodeWilayah.trim();
 
         if (!nilai.matches("[A-Za-z0-9]{1,20}")) {
-            throw new IllegalArgumentException("Kode Wilayah Hanya Boleh Huruf Atau Angka Maksimal Karakter 20!");
+            throw new IllegalArgumentException("Kode Wilayah Hanya Boleh Huruf Atau Angka Maksimal 20 Karakter!");
         }
 
         this.kodeWilayah = nilai;
