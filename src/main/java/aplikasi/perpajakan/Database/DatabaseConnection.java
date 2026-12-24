@@ -3,10 +3,10 @@ package aplikasi.perpajakan.Database;
 import java.sql.*;
 
 public class DatabaseConnection {
-    private static final String BaseUrl = "jdbc:mysql://localhost:3306";
-    private static final String Url = BaseUrl + "/perpajakan";
-    private static final String User = "root";
-    private static final String Password = "";
+    private static final String BASE_URL = "jdbc:mysql://localhost:3306";
+    private static final String URL = BASE_URL + "/perpajakan";
+    private static final String USER = "root";
+    private static final String PASSWORD = "";
 
     private static final String[] TABEL = {
             """
@@ -187,11 +187,11 @@ public class DatabaseConnection {
     };
 
     public static void initDatabase() throws SQLException {
-        try (Connection conn = DriverManager.getConnection(BaseUrl, User, Password);
+        try (Connection conn = DriverManager.getConnection(BASE_URL, USER, PASSWORD);
                 Statement st = conn.createStatement()) {
             st.executeUpdate("CREATE DATABASE IF NOT EXISTS perpajakan CHARACTER SET utf8mb4");
         }
-        try (Connection conn = DriverManager.getConnection(Url, User, Password);
+        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
                 Statement st = conn.createStatement()) {
             for (int i = 0; i < TABEL.length; i++) {
                 st.executeUpdate(TABEL[i]);
@@ -200,6 +200,6 @@ public class DatabaseConnection {
     }
 
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(Url, User, Password);
+        return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 }
