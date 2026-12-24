@@ -176,7 +176,7 @@ public class Tagihan {
     }
 
     public void setTanggalTerbitSekarang() {
-        this.tanggalTerbit = LocalDate.now();
+        setTanggalTerbit(LocalDate.now());
     }
 
     public void setTanggalJatuhTempo(LocalDate tanggalJatuhTempo) {

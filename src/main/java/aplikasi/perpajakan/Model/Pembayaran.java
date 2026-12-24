@@ -123,7 +123,7 @@ public class Pembayaran {
     }
 
     public void setTanggalBayarSekarang() {
-        this.tanggalBayar = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
+        setTanggalBayar(LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS));
     }
 
     public void setJumlahBayar(BigDecimal jumlahBayar) {

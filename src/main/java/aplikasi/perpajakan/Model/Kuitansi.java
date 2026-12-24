@@ -1,6 +1,7 @@
 package aplikasi.perpajakan.Model;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 
 public class Kuitansi {
@@ -73,7 +74,7 @@ public class Kuitansi {
     }
 
     public void setTanggalCetakSekarang() {
-        this.tanggalCetak = LocalDateTime.now();
+        setTanggalCetak(LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS));
     }
 
     public void setKodePembayaran(Pembayaran kodePembayaran) {
