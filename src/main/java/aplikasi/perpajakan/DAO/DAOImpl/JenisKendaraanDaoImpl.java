@@ -5,7 +5,6 @@ import aplikasi.perpajakan.DAO.JenisKendaraanDao;
 import aplikasi.perpajakan.Database.DatabaseConnection;
 import aplikasi.perpajakan.Model.JenisKendaraan;
 
-import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -19,13 +18,13 @@ public class JenisKendaraanDaoImpl implements JenisKendaraanDao {
     public void insert(JenisKendaraan jenisKendaraan) throws SQLException {
 
         String sql = """
-            INSERT INTO jenis_kendaraan
-            (kode_jk, nama_jk, bobot, status_aktif)
-            VALUES (?, ?, ?, ?)
-        """;
+                    INSERT INTO jenis_kendaraan
+                    (kode_jk, nama_jk, bobot, status_aktif)
+                    VALUES (?, ?, ?, ?)
+                """;
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, jenisKendaraan.getKodeJk());
             ps.setString(2, jenisKendaraan.getNamaJk());
@@ -36,30 +35,28 @@ public class JenisKendaraanDaoImpl implements JenisKendaraanDao {
         }
     }
 
-    
     @Override
     public List<JenisKendaraan> findAll() throws SQLException {
 
         List<JenisKendaraan> daftar = new ArrayList<>();
 
         String sql = """
-            SELECT kode_jk, nama_jk, bobot, status_aktif
-            FROM jenis_kendaraan
-            ORDER BY kode_jk
-        """;
+                    SELECT kode_jk, nama_jk, bobot, status_aktif
+                    FROM jenis_kendaraan
+                    ORDER BY kode_jk
+                """;
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+                PreparedStatement ps = conn.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
 
                 JenisKendaraan jk = new JenisKendaraan(
-                    rs.getString("kode_jk"),
-                    rs.getString("nama_jk"),
-                    rs.getBigDecimal("bobot"),
-                    rs.getByte("status_aktif")
-                );
+                        rs.getString("kode_jk"),
+                        rs.getString("nama_jk"),
+                        rs.getBigDecimal("bobot"),
+                        rs.getByte("status_aktif"));
 
                 daftar.add(jk);
             }
@@ -68,18 +65,17 @@ public class JenisKendaraanDaoImpl implements JenisKendaraanDao {
         return daftar;
     }
 
-    
     @Override
     public JenisKendaraan findByKodeJk(String kodeJk) throws SQLException {
 
         String sql = """
-            SELECT kode_jk, nama_jk, bobot, status_aktif
-            FROM jenis_kendaraan
-            WHERE kode_jk = ?
-        """;
+                    SELECT kode_jk, nama_jk, bobot, status_aktif
+                    FROM jenis_kendaraan
+                    WHERE kode_jk = ?
+                """;
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, kodeJk);
 
@@ -88,11 +84,10 @@ public class JenisKendaraanDaoImpl implements JenisKendaraanDao {
                 if (rs.next()) {
 
                     return new JenisKendaraan(
-                        rs.getString("kode_jk"),
-                        rs.getString("nama_jk"),
-                        rs.getBigDecimal("bobot"),
-                        rs.getByte("status_aktif")
-                    );
+                            rs.getString("kode_jk"),
+                            rs.getString("nama_jk"),
+                            rs.getBigDecimal("bobot"),
+                            rs.getByte("status_aktif"));
                 }
             }
         }
@@ -100,20 +95,19 @@ public class JenisKendaraanDaoImpl implements JenisKendaraanDao {
         return null;
     }
 
-   
     @Override
     public boolean update(JenisKendaraan jenisKendaraan) throws SQLException {
 
         String sql = """
-            UPDATE jenis_kendaraan
-            SET nama_jk = ?,
-                bobot = ?,
-                status_aktif = ?
-            WHERE kode_jk = ?
-        """;
+                    UPDATE jenis_kendaraan
+                    SET nama_jk = ?,
+                        bobot = ?,
+                        status_aktif = ?
+                    WHERE kode_jk = ?
+                """;
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, jenisKendaraan.getNamaJk());
             ps.setBigDecimal(2, jenisKendaraan.getBobot());
@@ -128,12 +122,12 @@ public class JenisKendaraanDaoImpl implements JenisKendaraanDao {
     public boolean delete(String kodeJk) throws SQLException {
 
         String sql = """
-            DELETE FROM jenis_kendaraan
-            WHERE kode_jk = ?
-        """;
+                    DELETE FROM jenis_kendaraan
+                    WHERE kode_jk = ?
+                """;
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, kodeJk);
 
