@@ -16,12 +16,14 @@ public class WilayahDaoImpl implements WilayahDao {
 
     @Override
     public void insert(Wilayah wilayah) throws SQLException {
-        String sql = "INSERT INTO wilayah "
-                + "(kode_wilayah, nama_samsat, kabupaten_kota, status_aktif) "
-                + "VALUES (?, ?, ?, ?)";
+        String sql = """
+                INSERT INTO wilayah
+                (kode_wilayah, nama_samsat, kabupaten_kota, status_aktif)
+                VALUES (?, ?, ?, ?)
+                """;
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, wilayah.getKodeWilayah());
             ps.setString(2, wilayah.getNamaSamsat());
@@ -36,12 +38,14 @@ public class WilayahDaoImpl implements WilayahDao {
     public List<Wilayah> findAll() throws SQLException {
         List<Wilayah> daftarWilayah = new ArrayList<>();
 
-        String sql = "SELECT kode_wilayah, nama_samsat, "
-                + "kabupaten_kota, status_aktif FROM wilayah";
+        String sql = """
+                SELECT kode_wilayah, nama_samsat,
+                kabupaten_kota, status_aktif FROM wilayah
+                """;
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+                PreparedStatement ps = conn.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
                 daftarWilayah.add(buatWilayah(rs));
@@ -53,12 +57,14 @@ public class WilayahDaoImpl implements WilayahDao {
 
     @Override
     public Wilayah findByKodeWilayah(String kodeWilayah) throws SQLException {
-        String sql = "SELECT kode_wilayah, nama_samsat, "
-                + "kabupaten_kota, status_aktif "
-                + "FROM wilayah WHERE kode_wilayah = ?";
+        String sql = """
+                SELECT kode_wilayah, nama_samsat,
+                kabupaten_kota, status_aktif
+                FROM wilayah WHERE kode_wilayah = ?
+                """;
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, kodeWilayah);
 
@@ -74,12 +80,14 @@ public class WilayahDaoImpl implements WilayahDao {
 
     @Override
     public void update(Wilayah wilayah) throws SQLException {
-        String sql = "UPDATE wilayah SET nama_samsat = ?, "
-                + "kabupaten_kota = ?, status_aktif = ? "
-                + "WHERE kode_wilayah = ?";
+        String sql = """
+                UPDATE wilayah SET nama_samsat = ?,
+                kabupaten_kota = ?, status_aktif = ?
+                WHERE kode_wilayah = ?
+                """;
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, wilayah.getNamaSamsat());
             ps.setString(2, wilayah.getKabupatenKota());
@@ -92,10 +100,12 @@ public class WilayahDaoImpl implements WilayahDao {
 
     @Override
     public void delete(String kodeWilayah) throws SQLException {
-        String sql = "DELETE FROM wilayah WHERE kode_wilayah = ?";
+        String sql = """
+                DELETE FROM wilayah WHERE kode_wilayah = ?
+                """;
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, kodeWilayah);
             ps.executeUpdate();
@@ -107,7 +117,6 @@ public class WilayahDaoImpl implements WilayahDao {
                 rs.getString("kode_wilayah"),
                 rs.getString("nama_samsat"),
                 rs.getString("kabupaten_kota"),
-                rs.getByte("status_aktif")
-        );
+                rs.getByte("status_aktif"));
     }
 }

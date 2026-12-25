@@ -14,7 +14,9 @@ public class JenisPajakDaoImpl implements JenisPajakDao {
         if (jp == null) {
             throw new IllegalArgumentException("Jenis pajak tidak boleh kosong!");
         }
-        String sql = "INSERT INTO jenis_pajak (kode_jenis, nama_jp, deskripsi, status_aktif) VALUES (?, ?, ?, ?)";
+        String sql = """
+                INSERT INTO jenis_pajak (kode_jenis, nama_jp, deskripsi, status_aktif) VALUES (?, ?, ?, ?)
+                """;
 
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -29,7 +31,9 @@ public class JenisPajakDaoImpl implements JenisPajakDao {
 
     @Override
     public List<JenisPajak> findAll() throws SQLException {
-        String sql = "SELECT kode_jenis, nama_jp, deskripsi, status_aktif FROM jenis_pajak ORDER BY kode_jenis";
+        String sql = """
+                SELECT kode_jenis, nama_jp, deskripsi, status_aktif FROM jenis_pajak ORDER BY kode_jenis
+                """;
         List<JenisPajak> isiData = new ArrayList<>();
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql);
@@ -46,7 +50,8 @@ public class JenisPajakDaoImpl implements JenisPajakDao {
         if (kode_jenis == null || kode_jenis.isBlank()) {
             throw new IllegalArgumentException("Kode jenis tidak boleh kosong!");
         }
-        String sql = "SELECT kode_jenis, nama_jp, deskripsi, status_aktif FROM jenis_pajak WHERE kode_jenis = ?";
+        String sql = """
+                SELECT kode_jenis, nama_jp, deskripsi, status_aktif FROM jenis_pajak WHERE kode_jenis = ?""";
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, kode_jenis.trim());
@@ -64,7 +69,8 @@ public class JenisPajakDaoImpl implements JenisPajakDao {
         if (jp == null) {
             throw new IllegalArgumentException("Jenis pajak tidak boleh kosong!");
         }
-        String sql = "UPDATE jenis_pajak SET nama_jp = ?, deskripsi = ?, status_aktif = ? WHERE kode_jenis = ?";
+        String sql = """
+                UPDATE jenis_pajak SET nama_jp = ?, deskripsi = ?, status_aktif = ? WHERE kode_jenis = ?""";
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, jp.getNamaJp());
@@ -85,7 +91,9 @@ public class JenisPajakDaoImpl implements JenisPajakDao {
         if (kode_jenis == null || kode_jenis.isBlank()) {
             throw new IllegalArgumentException("Kode jenis tidak boleh kosong!");
         }
-        String sql = "DELETE FROM jenis_pajak WHERE kode_jenis = ?";
+        String sql = """
+                DELETE FROM jenis_pajak WHERE kode_jenis = ?
+                """;
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, kode_jenis.trim());
