@@ -4,25 +4,25 @@ Folder Model:
 (Semua model sudah selesai)
 
 Folder DAO:
-1. WajibPajakDao.java (masih class kosong, perlu diubah ke interface)
-2. PetugasDao.java
-3. MetodePembayaranDao.java
-4. WilayahDao.java
-5. JenisKendaraanDao.java
+1. WajibPajakDao.java (masih class kosong, perlu diubah ke interface) (MASTER TABLE)
+2. PetugasDao.java (MASTER TABLE)
+3. MetodePembayaranDao.javan (MASTER TABLE)
+4. WilayahDao.java (MASTER TABLE)
+5. JenisKendaraanDao.java (MASTER TABLE)
 6. NjkbDao.java
 7. TarifPajakDao.java
 8. ObjekPajakDao.java
-9. TagihanDao.java
+9. TagihanDao.java 
 10. DendaDao.java
 11. PembayaranDao.java
 12. KuitansiDao.java
 
 Folder DAO/DAOImpl:
-1. WajibPajakDaoImpl.java
-2. PetugasDaoImpl.java
-3. MetodePembayaranDaoImpl.java
-4. WilayahDaoImpl.java
-5. JenisKendaraanDaoImpl.java
+1. WajibPajakDaoImpl.java (MASTER TABLE)
+2. PetugasDaoImpl.java (MASTER TABLE)
+3. MetodePembayaranDaoImpl.java (MASTER TABLE)
+4. WilayahDaoImpl.java (MASTER TABLE)
+5. JenisKendaraanDaoImpl.java (MASTER TABLE)
 6. NjkbDaoImpl.java
 7. TarifPajakDaoImpl.java
 8. ObjekPajakDaoImpl.java
@@ -63,7 +63,7 @@ Folder Model:
 13. Denda.java (Done - constructor tanpa ID & ID >= 0 untuk AUTO_INCREMENT, getter/setter getNominalDenda/setNominalDenda, typo pesan error & equals/hashCode diperbaiki)
 
 Folder DAO:
-1. JenisPajakDao.java (Done)
+1. JenisPajakDao.java (Done) (MASTER TABLE)
 
 Folder DAO/DAOImpl:
 1. JenisPajakDaoImpl.java (Done - try-with-resources, validasi null/kosong & SQL dirapikan)
