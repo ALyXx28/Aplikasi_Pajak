@@ -41,7 +41,7 @@ public class PetugasDaoImpl implements PetugasDao {
     }
 
     public Petugas findByKodeNip(String kode_nip) throws SQLException {
-        String sql = "";
+        // String sql = "";
         return null;
     }
 
