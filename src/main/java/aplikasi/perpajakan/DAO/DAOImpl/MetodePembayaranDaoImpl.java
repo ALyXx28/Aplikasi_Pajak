@@ -16,16 +16,17 @@ public class MetodePembayaranDaoImpl implements MetodePembayaranDao {
 
         if (mp == null) {
             throw new IllegalArgumentException(
-                "Data metode pembayaran tidak boleh kosong!"
-            );
+                    "Data metode pembayaran tidak boleh kosong!");
         }
 
-        String sql = "INSERT INTO metode_pembayaran "
-                + "(kode_metode, nama_metode, keterangan, status_aktif) "
-                + "VALUES (?, ?, ?, ?)";
+        String sql = """
+                INSERT INTO metode_pembayaran
+                (kode_metode, nama_metode, keterangan, status_aktif)
+                VALUES (?, ?, ?, ?)
+                """;
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, mp.getKodeMetode());
             ps.setString(2, mp.getNamaMetode());
@@ -39,15 +40,17 @@ public class MetodePembayaranDaoImpl implements MetodePembayaranDao {
     @Override
     public List<MetodePembayaran> findAll() throws SQLException {
 
-        String sql = "SELECT kode_metode, nama_metode, keterangan, "
-                + "status_aktif FROM metode_pembayaran "
-                + "ORDER BY kode_metode";
+        String sql = """
+                SELECT kode_metode, nama_metode, keterangan, "
+                status_aktif FROM metode_pembayaran
+                ORDER BY kode_metode
+                """;
 
         List<MetodePembayaran> isiData = new ArrayList<>();
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+                PreparedStatement ps = conn.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
                 isiData.add(buatMetodePembayaran(rs));
@@ -63,16 +66,17 @@ public class MetodePembayaranDaoImpl implements MetodePembayaranDao {
 
         if (kodeMetode == null || kodeMetode.isBlank()) {
             throw new IllegalArgumentException(
-                "Kode metode tidak boleh kosong!"
-            );
+                    "Kode metode tidak boleh kosong!");
         }
 
-        String sql = "SELECT kode_metode, nama_metode, keterangan, "
-                + "status_aktif FROM metode_pembayaran "
-                + "WHERE kode_metode = ?";
+        String sql = """
+                SELECT kode_metode, nama_metode, keterangan, "
+                    status_aktif FROM metode_pembayaran
+                    WHERE kode_metode = ?
+                    """;
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, kodeMetode);
 
@@ -92,16 +96,16 @@ public class MetodePembayaranDaoImpl implements MetodePembayaranDao {
 
         if (mp == null) {
             throw new IllegalArgumentException(
-                "Data metode pembayaran tidak boleh kosong!"
-            );
+                    "Data metode pembayaran tidak boleh kosong!");
         }
 
-        String sql = "UPDATE metode_pembayaran SET "
-                + "nama_metode = ?, keterangan = ?, status_aktif = ? "
-                + "WHERE kode_metode = ?";
+        String sql = """
+                UPDATE metode_pembayaran SET "
+                        nama_metode = ?, keterangan = ?, status_aktif = ?
+                        WHERE kode_metode = ?""";
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, mp.getNamaMetode());
             ps.setString(2, mp.getKeterangan());
@@ -112,10 +116,9 @@ public class MetodePembayaranDaoImpl implements MetodePembayaranDao {
 
             if (nilai == 0) {
                 throw new SQLException(
-                    "Metode pembayaran dengan kode "
-                    + mp.getKodeMetode()
-                    + " tidak ditemukan"
-                );
+                        "Metode pembayaran dengan kode "
+                                + mp.getKodeMetode()
+                                + " tidak ditemukan");
             }
         }
     }
@@ -123,11 +126,13 @@ public class MetodePembayaranDaoImpl implements MetodePembayaranDao {
     @Override
     public void delete(String kodeMetode) throws SQLException {
 
-        String sql = "DELETE FROM metode_pembayaran "
-                + "WHERE kode_metode = ?";
+        String sql = """
+                DELETE FROM metode_pembayaran
+                        WHERE kode_metode = ?
+                        """;
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, kodeMetode);
 
@@ -135,10 +140,9 @@ public class MetodePembayaranDaoImpl implements MetodePembayaranDao {
 
             if (nilai == 0) {
                 throw new SQLException(
-                    "Metode pembayaran dengan kode "
-                    + kodeMetode
-                    + " tidak ditemukan"
-                );
+                        "Metode pembayaran dengan kode "
+                                + kodeMetode
+                                + " tidak ditemukan");
             }
         }
     }
@@ -150,7 +154,6 @@ public class MetodePembayaranDaoImpl implements MetodePembayaranDao {
                 rs.getString("kode_metode"),
                 rs.getString("nama_metode"),
                 rs.getString("keterangan"),
-                rs.getByte("status_aktif")
-        );
+                rs.getByte("status_aktif"));
     }
 }

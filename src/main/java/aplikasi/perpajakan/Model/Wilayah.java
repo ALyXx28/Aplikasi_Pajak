@@ -8,6 +8,15 @@ public class Wilayah {
     private String kabupatenKota;
     private byte statusAktif;
 
+    // Buat Input Data Baru Di Database
+    public Wilayah(String kodeWilayah, String namaSamsat, String kabupatenKota) {
+        setKodeWilayah(kodeWilayah);
+        setNamaSamsat(namaSamsat);
+        setKabupatenKota(kabupatenKota);
+        setStatusAktif((byte) 1);
+    }
+
+    // Buat Membaca Data Lama Dan Baru Di Database
     public Wilayah(String kodeWilayah, String namaSamsat, String kabupatenKota, byte statusAktif) {
         setKodeWilayah(kodeWilayah);
         setNamaSamsat(namaSamsat);

@@ -16,14 +16,14 @@ public class Njkb {
 
     // Untuk Input Data Baru Di Database (ID AUTO_INCREMENT)
     public Njkb(JenisKendaraan kodeJk, String merek, String tipe, short tahunPembuatan, int kapasitasCc,
-            BigDecimal nilaiNjkb, byte statusAktif) {
+            BigDecimal nilaiNjkb) {
         setKodeJk(kodeJk);
         setMerek(merek);
         setTipe(tipe);
         setTahunPembuatan(tahunPembuatan);
         setKapasitasCc(kapasitasCc);
         setNilaiNjkb(nilaiNjkb);
-        setStatusAktif(statusAktif);
+        setStatusAktif((byte) 1);
     }
 
     // Untuk Membaca Data Dari Database

@@ -16,7 +16,7 @@ public class ObjekPajak {
 
     // Untuk Input Data Baru Di Database
     public ObjekPajak(String noPolisi, WajibPajak npwpNik, JenisPajak kodeJenis, Wilayah kodeWilayah, Njkb Idnjkb,
-            String noRangka, String noMesin, String warna, int kepemilikanKe) {
+            String noRangka, String noMesin, String warna) {
         setNoPolisi(noPolisi);
         setNpwpNik(npwpNik);
         setKodeJenis(kodeJenis);
@@ -25,7 +25,7 @@ public class ObjekPajak {
         setNoRangka(noRangka);
         setNoMesin(noMesin);
         setWarna(warna);
-        setKepemilikanKe(kepemilikanKe);
+        setKepemilikanKe((byte) 1);
         setStatusObjek("AKTIF");
     }
 

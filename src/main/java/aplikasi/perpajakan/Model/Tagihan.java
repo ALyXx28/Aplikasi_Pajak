@@ -24,8 +24,7 @@ public class Tagihan {
 
     // Untuk Input Data Baru Di Database
     public Tagihan(String nomorTagihan, ObjekPajak noPolisi, TarifPajak idTarif,
-            LocalDate tanggalJatuhTempo, BigDecimal nilaiNjkb, BigDecimal bobot,
-            BigDecimal pkb, BigDecimal swdkllj, BigDecimal biayaAdmin,
+            LocalDate tanggalJatuhTempo, BigDecimal nilaiNjkb, BigDecimal pkb,
             BigDecimal totalTagihan) {
         setNomorTagihan(nomorTagihan);
         setNoPolisi(noPolisi);
@@ -34,10 +33,10 @@ public class Tagihan {
         setTanggalJatuhTempo(tanggalJatuhTempo);
         setTahunPajakSekarang(tanggalJatuhTempo);
         setNilaiNjkb(nilaiNjkb);
-        setBobot(bobot);
+        setBobot(new BigDecimal(1.000));
         setPkb(pkb);
-        setSwdkllj(swdkllj);
-        setBiayaAdmin(biayaAdmin);
+        setSwdkllj(BigDecimal.ZERO);
+        setBiayaAdmin(BigDecimal.ZERO);
         setTotalDenda(BigDecimal.ZERO);
         setTotalTagihan(totalTagihan);
         setStatusTagihan("BELUM_BAYAR");
@@ -208,7 +207,7 @@ public class Tagihan {
     }
 
     public void setPkb(BigDecimal pkb) {
-        this.pkb = validasiNominal(pkb, "PKB", true);
+        this.pkb = validasiNominal(pkb, "PKB", false);
     }
 
     public void setSwdkllj(BigDecimal swdkllj) {
@@ -224,21 +223,7 @@ public class Tagihan {
     }
 
     public void setTotalTagihan(BigDecimal totalTagihan) {
-        this.totalTagihan = validasiNominal(totalTagihan, "Total Tagihan", true);
-    }
-
-    public void setStatusTagihan(String statusTagihan) {
-        if (statusTagihan == null || statusTagihan.isBlank()) {
-            throw new IllegalArgumentException("Status Tagihan Tidak Boleh Kosong!");
-        }
-
-        String nilai = statusTagihan.trim().toUpperCase();
-
-        if (!nilai.equals("BELUM_BAYAR") && !nilai.equals("LUNAS") && !nilai.equals("BATAL")) {
-            throw new IllegalArgumentException("Status Tagihan Hanya Boleh BELUM_BAYAR, LUNAS, Atau BATAL!");
-        }
-
-        this.statusTagihan = nilai;
+        this.totalTagihan = validasiNominal(totalTagihan, "Total Tagihan", false);
     }
 
     private BigDecimal validasiNominal(BigDecimal nilai, String namaField, boolean bolehNol) {
@@ -262,6 +247,20 @@ public class Tagihan {
         }
 
         return hasil;
+    }
+
+    public void setStatusTagihan(String statusTagihan) {
+        if (statusTagihan == null || statusTagihan.isBlank()) {
+            throw new IllegalArgumentException("Status Tagihan Tidak Boleh Kosong!");
+        }
+
+        String nilai = statusTagihan.trim().toUpperCase();
+
+        if (!nilai.equals("BELUM_BAYAR") && !nilai.equals("LUNAS") && !nilai.equals("BATAL")) {
+            throw new IllegalArgumentException("Status Tagihan Hanya Boleh BELUM_BAYAR, LUNAS, Atau BATAL!");
+        }
+
+        this.statusTagihan = nilai;
     }
 
     @Override

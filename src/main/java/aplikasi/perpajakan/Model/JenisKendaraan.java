@@ -10,6 +10,15 @@ public class JenisKendaraan {
     private BigDecimal bobot;
     private byte statusAktif;
 
+    // Buat Input Data Baru Di Database
+    public JenisKendaraan(String kodeJk, String namaJk, BigDecimal bobot) {
+        setKodeJk(kodeJk);
+        setNamaJk(namaJk);
+        setBobot(new BigDecimal(1.000));
+        setStatusAktif((byte) 1);
+    }
+
+    // Buat Membaca Data Lama Dan Baru Di Database
     public JenisKendaraan(String kodeJk, String namaJk, BigDecimal bobot, byte statusAktif) {
         setKodeJk(kodeJk);
         setNamaJk(namaJk);

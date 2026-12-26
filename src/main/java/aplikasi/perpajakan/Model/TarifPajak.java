@@ -20,20 +20,18 @@ public class TarifPajak {
 
     // Untuk Input Data Baru Di Database (ID AUTO_INCREMENT)
     public TarifPajak(JenisPajak kodeJenis, JenisKendaraan kodeJk, String namaTarif,
-            BigDecimal persentasePkb, BigDecimal nominalSwdkllj, BigDecimal biayaAdmin,
-            BigDecimal persentaseDendaBulanan, int maksimalBulanDenda, int kepemilikanKe, short tahunBerlaku,
-            byte statusAktif) {
+            short tahunBerlaku) {
         setKodeJenis(kodeJenis);
         setKodeJk(kodeJk);
         setNamaTarif(namaTarif);
-        setPersentasePkb(persentasePkb);
-        setNominalSwdkllj(nominalSwdkllj);
-        setBiayaAdmin(biayaAdmin);
-        setPersentaseDendaBulanan(persentaseDendaBulanan);
-        setMaksimalBulanDenda(maksimalBulanDenda);
-        setKepemilikanKe(kepemilikanKe);
+        setPersentasePkb(BigDecimal.ZERO);
+        setNominalSwdkllj(BigDecimal.ZERO);
+        setBiayaAdmin(BigDecimal.ZERO);
+        setPersentaseDendaBulanan(BigDecimal.ZERO);
+        setMaksimalBulanDenda(24);
+        setKepemilikanKe(1);
         setTahunBerlaku(tahunBerlaku);
-        setStatusAktif(statusAktif);
+        setStatusAktif((byte) 1);
     }
 
     // Untuk Membaca Data Dari Database

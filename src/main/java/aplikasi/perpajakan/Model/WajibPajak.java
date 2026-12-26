@@ -14,6 +14,20 @@ public class WajibPajak {
     private byte statusAktif;
     private Timestamp tanggalBuat;
 
+    // Buat Input Data Baru Di Database
+    public WajibPajak(String npwpNik, String namaWp, String jenisWp, String namaPenanggungJawab, String alamat,
+            String noTelepon, String email) {
+        setNpwpNik(npwpNik);
+        setNamaWp(namaWp);
+        setJenisWp(jenisWp);
+        setNamaPenanggungJawab(namaPenanggungJawab);
+        setAlamat(alamat);
+        setNoTelepon(noTelepon);
+        setEmail(email);
+        setStatusAktif((byte) 1);
+    }
+
+    // Buat Membaca Data Lama Dan Baru Di Database
     public WajibPajak(String npwpNik, String namaWp, String jenisWp, String namaPenanggungJawab, String alamat,
             String noTelepon, String email, byte statusAktif, Timestamp tanggalBuat) {
         setNpwpNik(npwpNik);
@@ -144,7 +158,8 @@ public class WajibPajak {
             throw new IllegalArgumentException("Email Maksimal 100 Karakter!");
         }
 
-        if (!nilai.matches("^[A-Za-z0-9]+([._%+-][A-Za-z0-9]+)*@[A-Za-z0-9]+(-[A-Za-z0-9]+)*(\\.[A-Za-z0-9]+(-[A-Za-z0-9]+)*)*\\.[A-Za-z]{2,}$")) {
+        if (!nilai.matches(
+                "^[A-Za-z0-9]+([._%+-][A-Za-z0-9]+)*@[A-Za-z0-9]+(-[A-Za-z0-9]+)*(\\.[A-Za-z0-9]+(-[A-Za-z0-9]+)*)*\\.[A-Za-z]{2,}$")) {
             throw new IllegalArgumentException("Format Email Tidak Valid!");
         }
 

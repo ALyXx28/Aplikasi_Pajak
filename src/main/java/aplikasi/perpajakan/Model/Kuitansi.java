@@ -13,12 +13,12 @@ public class Kuitansi {
 
     // untuk input data baru di database
     public Kuitansi(String nomorKuitansi, Pembayaran kodePembayaran,
-            String namaPenyetor, int jumlahCetak) {
+            String namaPenyetor) {
         setNomorKuitansi(nomorKuitansi);
         setTanggalCetakSekarang();
         setKodePembayaran(kodePembayaran);
         setNamaPenyetor(namaPenyetor);
-        setJumlahCetak(jumlahCetak);
+        setJumlahCetak((byte) 1);
     }
 
     // untuk membaca data lama dan baru di database

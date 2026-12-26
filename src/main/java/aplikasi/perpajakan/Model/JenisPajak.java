@@ -8,6 +8,15 @@ public class JenisPajak {
     private String deskripsi;
     private byte statusAktif;
 
+    // Buat Input Data Baru Di Database
+    public JenisPajak(String kodeJenis, String namaJp, String deskripsi) {
+        setKodeJenis(kodeJenis);
+        setNamaJp(namaJp);
+        setDeskripsi(deskripsi);
+        setStatusAktif((byte) 1);
+    }
+
+    // Buat Membaca Data Lama Dan Baru Di Database
     public JenisPajak(String kodeJenis, String namaJp, String deskripsi, byte statusAktif) {
         setKodeJenis(kodeJenis);
         setNamaJp(namaJp);

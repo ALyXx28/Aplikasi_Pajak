@@ -10,6 +10,18 @@ public class Petugas {
     private String role;
     private byte statusAktif;
 
+    // Buat Input Data Baru Di Database
+    public Petugas(String kodeNip, String namaPetugas, String username, String password,
+            String role) {
+        setKodeNip(kodeNip);
+        setNamaPetugas(namaPetugas);
+        setUsername(username);
+        setPassword(password);
+        setRole(role);
+        setStatusAktif((byte) 1);
+    }
+
+    // Buat Membaca Data Lama Dan Baru Di Database
     public Petugas(String kodeNip, String namaPetugas, String username, String password,
             String role, byte statusAktif) {
         setKodeNip(kodeNip);

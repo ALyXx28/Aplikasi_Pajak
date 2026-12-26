@@ -8,6 +8,15 @@ public class MetodePembayaran {
     private String keterangan;
     private byte statusAktif;
 
+    // Buat Input Data Baru Di Database
+    public MetodePembayaran(String kodeMetode, String namaMetode, String keterangan) {
+        setKodeMetode(kodeMetode);
+        setNamaMetode(namaMetode);
+        setKeterangan(keterangan);
+        setStatusAktif((byte) 1);
+    }
+
+    // Buat Membaca Data Lama Dan Baru Di Database
     public MetodePembayaran(String kodeMetode, String namaMetode, String keterangan, byte statusAktif) {
         setKodeMetode(kodeMetode);
         setNamaMetode(namaMetode);
