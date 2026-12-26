@@ -41,7 +41,7 @@ public class MetodePembayaranDaoImpl implements MetodePembayaranDao {
     public List<MetodePembayaran> findAll() throws SQLException {
 
         String sql = """
-                SELECT kode_metode, nama_metode, keterangan, "
+                SELECT kode_metode, nama_metode, keterangan,
                 status_aktif FROM metode_pembayaran
                 ORDER BY kode_metode
                 """;

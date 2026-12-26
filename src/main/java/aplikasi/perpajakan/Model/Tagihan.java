@@ -35,8 +35,8 @@ public class Tagihan {
         setNilaiNjkb(nilaiNjkb);
         setBobot(new BigDecimal(1.000));
         setPkb(pkb);
-        setSwdkllj(BigDecimal.ZERO);
-        setBiayaAdmin(BigDecimal.ZERO);
+        setSwdkllj(idTarif.getNominalSwdkllj());
+        setBiayaAdmin(idTarif.getBiayaAdmin());
         setTotalDenda(BigDecimal.ZERO);
         setTotalTagihan(totalTagihan);
         setStatusTagihan("BELUM_BAYAR");

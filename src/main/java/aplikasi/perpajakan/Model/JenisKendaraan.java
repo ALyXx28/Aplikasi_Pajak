@@ -11,7 +11,7 @@ public class JenisKendaraan {
     private byte statusAktif;
 
     // Buat Input Data Baru Di Database
-    public JenisKendaraan(String kodeJk, String namaJk, BigDecimal bobot) {
+    public JenisKendaraan(String kodeJk, String namaJk) {
         setKodeJk(kodeJk);
         setNamaJk(namaJk);
         setBobot(new BigDecimal(1.000));
