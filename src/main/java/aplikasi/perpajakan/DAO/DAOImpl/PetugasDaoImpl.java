@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 import aplikasi.perpajakan.DAO.PetugasDao;
 import aplikasi.perpajakan.Model.Petugas;
-import aplikasi.perpajakan.Service.PasswordUtil;
+import aplikasi.perpajakan.Util.PasswordUtil;
 import aplikasi.perpajakan.Database.DatabaseConnection;
 
 public class PetugasDaoImpl implements PetugasDao {

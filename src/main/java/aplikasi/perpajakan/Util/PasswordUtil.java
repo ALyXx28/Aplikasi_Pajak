@@ -1,4 +1,4 @@
-package aplikasi.perpajakan.Service;
+package aplikasi.perpajakan.Util;
 
 import at.favre.lib.crypto.bcrypt.BCrypt;
 
