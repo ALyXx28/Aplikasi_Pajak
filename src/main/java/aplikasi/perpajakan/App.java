@@ -49,9 +49,9 @@ public class App extends Application {
     }
 
     private static Parent loadFXML(String fxml) throws IOException {
-        var resource = App.class.getResource(fxml + ".fxml");
+        var resource = App.class.getResource("View/" + fxml + ".fxml");
         if (resource == null) {
-            throw new IOException("File FXML tidak ditemukan: " + fxml + ".fxml");
+            throw new IOException("File FXML tidak ditemukan: " + "View/" + fxml + ".fxml");
         }
         FXMLLoader fxmlLoader = new FXMLLoader(resource);
         return fxmlLoader.load();
