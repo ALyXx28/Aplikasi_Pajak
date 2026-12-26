@@ -70,8 +70,8 @@ public class MetodePembayaranDaoImpl implements MetodePembayaranDao {
         }
 
         String sql = """
-                SELECT kode_metode, nama_metode, keterangan, "
-                    status_aktif FROM metode_pembayaran
+                SELECT kode_metode, nama_metode, keterangan,
+                status_aktif FROM metode_pembayaran
                     WHERE kode_metode = ?
                     """;
 
@@ -100,7 +100,7 @@ public class MetodePembayaranDaoImpl implements MetodePembayaranDao {
         }
 
         String sql = """
-                UPDATE metode_pembayaran SET "
+                UPDATE metode_pembayaran SET
                         nama_metode = ?, keterangan = ?, status_aktif = ?
                         WHERE kode_metode = ?""";
 
