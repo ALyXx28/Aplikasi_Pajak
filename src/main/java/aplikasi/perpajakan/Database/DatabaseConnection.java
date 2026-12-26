@@ -81,7 +81,7 @@ public class DatabaseConnection {
                         nilai_njkb DECIMAL(15,2) NOT NULL,
                         status_aktif TINYINT(1) NOT NULL DEFAULT 1,
                         UNIQUE KEY uq_njkb (merek, tipe, tahun_pembuatan),
-                        FOREIGN KEY (kode_jk) REFERENCES jenis_kendaraan (kode_jk)
+                        FOREIGN KEY (kode_jk) REFERENCES jenis_kendaraan (kode_jk) ON UPDATE CASCADE
                     )
                     """,
 
@@ -100,8 +100,8 @@ public class DatabaseConnection {
                         tahun_berlaku SMALLINT NOT NULL,
                         status_aktif TINYINT(1) NOT NULL DEFAULT 1,
                         UNIQUE KEY uq_tarif (kode_jenis, kode_jk, kepemilikan_ke, tahun_berlaku),
-                        FOREIGN KEY (kode_jenis) REFERENCES jenis_pajak (kode_jenis),
-                        FOREIGN KEY (kode_jk) REFERENCES jenis_kendaraan (kode_jk)
+                        FOREIGN KEY (kode_jenis) REFERENCES jenis_pajak (kode_jenis) ON UPDATE CASCADE,
+                        FOREIGN KEY (kode_jk) REFERENCES jenis_kendaraan (kode_jk) ON UPDATE CASCADE
                     )
                     """,
 
@@ -117,10 +117,10 @@ public class DatabaseConnection {
                         warna VARCHAR(40),
                         kepemilikan_ke INT NOT NULL DEFAULT 1,
                         status_objek ENUM('AKTIF', 'NONAKTIF', 'DIJUAL', 'HILANG', 'BLOKIR', 'HAPUS') NOT NULL DEFAULT 'AKTIF',
-                        FOREIGN KEY (npwp_nik) REFERENCES wajib_pajak (npwp_nik),
-                        FOREIGN KEY (kode_jenis) REFERENCES jenis_pajak (kode_jenis),
-                        FOREIGN KEY (kode_wilayah) REFERENCES wilayah (kode_wilayah),
-                        FOREIGN KEY (id_njkb) REFERENCES njkb (id_njkb)
+                        FOREIGN KEY (npwp_nik) REFERENCES wajib_pajak (npwp_nik) ON UPDATE CASCADE,
+                        FOREIGN KEY (kode_jenis) REFERENCES jenis_pajak (kode_jenis) ON UPDATE CASCADE,
+                        FOREIGN KEY (kode_wilayah) REFERENCES wilayah (kode_wilayah) ON UPDATE CASCADE,
+                        FOREIGN KEY (id_njkb) REFERENCES njkb (id_njkb) ON UPDATE CASCADE
                     )
                     """,
 
@@ -141,8 +141,8 @@ public class DatabaseConnection {
                         total_tagihan DECIMAL(15,2) NOT NULL,
                         status_tagihan ENUM('BELUM_BAYAR', 'LUNAS', 'BATAL') NOT NULL DEFAULT 'BELUM_BAYAR',
                         UNIQUE KEY uq_tagihan_op_tahun (no_polisi, tahun_pajak),
-                        FOREIGN KEY (no_polisi) REFERENCES objek_pajak (no_polisi),
-                        FOREIGN KEY (id_tarif) REFERENCES tarif_pajak (id_tarif)
+                        FOREIGN KEY (no_polisi) REFERENCES objek_pajak (no_polisi) ON UPDATE CASCADE,
+                        FOREIGN KEY (id_tarif) REFERENCES tarif_pajak (id_tarif) ON UPDATE CASCADE
                     )
                     """,
 
@@ -154,7 +154,7 @@ public class DatabaseConnection {
                         nominal_denda DECIMAL(15,2) NOT NULL DEFAULT 0.00,
                         tanggal_jatuh_tempo DATE NOT NULL,
                         status_denda ENUM('AKTIF', 'DIBAYAR', 'DIHAPUS') NOT NULL DEFAULT 'AKTIF',
-                        FOREIGN KEY (nomor_tagihan) REFERENCES tagihan (nomor_tagihan)
+                        FOREIGN KEY (nomor_tagihan) REFERENCES tagihan (nomor_tagihan) ON UPDATE CASCADE
                     )
                     """,
 
@@ -168,9 +168,9 @@ public class DatabaseConnection {
                         jumlah_bayar DECIMAL(15,2) NOT NULL,
                         nomor_referensi_bank VARCHAR(60),
                         status_pembayaran ENUM('BERHASIL', 'PENDING', 'BATAL') NOT NULL DEFAULT 'BERHASIL',
-                        FOREIGN KEY (nomor_tagihan) REFERENCES tagihan (nomor_tagihan),
-                        FOREIGN KEY (kode_nip) REFERENCES petugas (kode_nip),
-                        FOREIGN KEY (kode_metode) REFERENCES metode_pembayaran (kode_metode)
+                        FOREIGN KEY (nomor_tagihan) REFERENCES tagihan (nomor_tagihan) ON UPDATE CASCADE,
+                        FOREIGN KEY (kode_nip) REFERENCES petugas (kode_nip) ON UPDATE CASCADE,
+                        FOREIGN KEY (kode_metode) REFERENCES metode_pembayaran (kode_metode) ON UPDATE CASCADE
                     )
                     """,
 
@@ -181,7 +181,7 @@ public class DatabaseConnection {
                         tanggal_cetak DATETIME NOT NULL,
                         nama_penyetor VARCHAR(120) NOT NULL,
                         jumlah_cetak INT NOT NULL DEFAULT 1,
-                        FOREIGN KEY (kode_pembayaran) REFERENCES pembayaran (kode_pembayaran)
+                        FOREIGN KEY (kode_pembayaran) REFERENCES pembayaran (kode_pembayaran) ON UPDATE CASCADE
                     )
                     """
     };
