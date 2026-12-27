@@ -10,6 +10,7 @@ import aplikasi.perpajakan.Util.PasswordUtil;
 import aplikasi.perpajakan.Database.DatabaseConnection;
 
 public class PetugasDaoImpl implements PetugasDao {
+    @Override
     public void insert(Petugas p) throws SQLException {
         String sql = """
                 INSERT INTO petugas (kode_nip, nama_petugas, username, password, role, status_aktif) VALUES (?, ?, ?, ?, ?, ?)
@@ -29,6 +30,7 @@ public class PetugasDaoImpl implements PetugasDao {
         }
     }
 
+    @Override
     public List<Petugas> findAll() throws SQLException {
         List<Petugas> isiData = new ArrayList<>();
         String sql = """
@@ -44,18 +46,62 @@ public class PetugasDaoImpl implements PetugasDao {
         return isiData;
     }
 
-    public Petugas findByKodeNip(String kode_nip) throws SQLException {
-        // String sql = """
-        // """;
+    @Override
+    public Petugas findByUsername(String username) throws SQLException {
+        String sql = """
+                SELECT kode_nip, nama_petugas, username, password, role, status_aktif FROM petugas WHERE username = ?
+                """;
+        ;
+
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, username);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return buatPetugas(rs);
+                }
+            }
+        }
         return null;
     }
 
+    @Override
     public void update(Petugas p) throws SQLException {
+        String sql = """
+                UPDATE petugas SET kode_nip = ?, nama_petugas = ?,
+                password = ?, role = ?, status_aktif = ? WHERE username = ?
+                """;
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, p.getKodeNip());
+            ps.setString(2, p.getNamaPetugas());
+            ps.setString(3, p.getPassword());
+            ps.setString(4, p.getRole());
+            ps.setByte(5, p.getStatusAktif());
 
+            int nilai = ps.executeUpdate();
+
+            if (nilai == 0) {
+                throw new SQLException("Username Dengan " + p.getUsername() + " Tidak Di Temukan");
+            }
+        }
     }
 
-    public void delete(String kode_nip) throws SQLException {
+    @Override
+    public void delete(String username) throws SQLException {
+        String sql = """
+                DELETE FROM petugas WHERE username = ?
+                """;
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, username);
 
+            int nilai = ps.executeUpdate();
+
+            if (nilai == 0) {
+                throw new SQLException("Username Dengan " + username + " Tidak Di Temukan");
+            }
+        }
     }
 
     private Petugas buatPetugas(ResultSet rs) throws SQLException {

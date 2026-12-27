@@ -11,7 +11,7 @@ public interface PetugasDao {
 
     List<Petugas> findAll() throws SQLException;
 
-    Petugas findByKodeNip(String kodeNip) throws SQLException;
+    Petugas findByUsername(String kodeNip) throws SQLException;
 
     void update(Petugas p) throws SQLException;
 
