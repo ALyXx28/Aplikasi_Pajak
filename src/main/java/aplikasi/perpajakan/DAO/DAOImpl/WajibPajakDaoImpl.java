@@ -58,9 +58,9 @@ public class WajibPajakDaoImpl implements WajibPajakDao {
     }
 
     @Override
-    public WajibPajak findBynpwp(String npwp) throws SQLException {
-        if (npwp == null || npwp.isBlank()) {
-            throw new IllegalArgumentException("NPWP tidak boleh kosong!");
+    public WajibPajak findByNpwpNik(String npwpNik) throws SQLException {
+        if (npwpNik == null || npwpNik.isBlank()) {
+            throw new IllegalArgumentException("NPWP/NIK tidak boleh kosong!");
         }
 
         String sql = """
@@ -71,7 +71,7 @@ public class WajibPajakDaoImpl implements WajibPajakDao {
 
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, npwp.trim());
+            ps.setString(1, npwpNik.trim());
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return buatWajibPajak(rs);

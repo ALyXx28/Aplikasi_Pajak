@@ -11,11 +11,16 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class WilayahDaoImpl implements WilayahDao {
 
     @Override
     public void insert(Wilayah wilayah) throws SQLException {
+        if (wilayah == null) {
+            throw new IllegalArgumentException("Wilayah tidak boleh kosong!");
+        }
+
         String sql = """
                 INSERT INTO wilayah
                 (kode_wilayah, nama_samsat, kabupaten_kota, status_aktif)
@@ -41,6 +46,7 @@ public class WilayahDaoImpl implements WilayahDao {
         String sql = """
                 SELECT kode_wilayah, nama_samsat,
                 kabupaten_kota, status_aktif FROM wilayah
+                ORDER BY kode_wilayah
                 """;
 
         try (Connection conn = DatabaseConnection.getConnection();
@@ -57,6 +63,11 @@ public class WilayahDaoImpl implements WilayahDao {
 
     @Override
     public Wilayah findByKodeWilayah(String kodeWilayah) throws SQLException {
+        if (kodeWilayah == null || kodeWilayah.isBlank()) {
+            throw new IllegalArgumentException("Kode wilayah tidak boleh kosong!");
+        }
+
+        String kode = kodeWilayah.trim().toUpperCase(Locale.ROOT);
         String sql = """
                 SELECT kode_wilayah, nama_samsat,
                 kabupaten_kota, status_aktif
@@ -66,7 +77,7 @@ public class WilayahDaoImpl implements WilayahDao {
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, kodeWilayah);
+            ps.setString(1, kode);
 
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -80,6 +91,10 @@ public class WilayahDaoImpl implements WilayahDao {
 
     @Override
     public void update(Wilayah wilayah) throws SQLException {
+        if (wilayah == null) {
+            throw new IllegalArgumentException("Wilayah tidak boleh kosong!");
+        }
+
         String sql = """
                 UPDATE wilayah SET nama_samsat = ?,
                 kabupaten_kota = ?, status_aktif = ?
@@ -94,12 +109,19 @@ public class WilayahDaoImpl implements WilayahDao {
             ps.setByte(3, wilayah.getStatusAktif());
             ps.setString(4, wilayah.getKodeWilayah());
 
-            ps.executeUpdate();
+            if (ps.executeUpdate() == 0) {
+                throw new SQLException("Wilayah dengan kode " + wilayah.getKodeWilayah() + " tidak ditemukan");
+            }
         }
     }
 
     @Override
     public void delete(String kodeWilayah) throws SQLException {
+        if (kodeWilayah == null || kodeWilayah.isBlank()) {
+            throw new IllegalArgumentException("Kode wilayah tidak boleh kosong!");
+        }
+
+        String kode = kodeWilayah.trim().toUpperCase(Locale.ROOT);
         String sql = """
                 DELETE FROM wilayah WHERE kode_wilayah = ?
                 """;
@@ -107,8 +129,11 @@ public class WilayahDaoImpl implements WilayahDao {
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, kodeWilayah);
-            ps.executeUpdate();
+            ps.setString(1, kode);
+
+            if (ps.executeUpdate() == 0) {
+                throw new SQLException("Wilayah dengan kode " + kode + " tidak ditemukan");
+            }
         }
     }
 

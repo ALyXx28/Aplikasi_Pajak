@@ -9,10 +9,10 @@ public interface JenisPajakDao {
 
     List<JenisPajak> findAll() throws SQLException;
 
-    JenisPajak findByKodeJenis(String kode_jenis) throws SQLException;
+    JenisPajak findByKodeJenis(String kodeJenis) throws SQLException;
 
     void update(JenisPajak jp) throws SQLException;
 
-    void delete(String kode_jenis) throws SQLException;
+    void delete(String kodeJenis) throws SQLException;
 
 }

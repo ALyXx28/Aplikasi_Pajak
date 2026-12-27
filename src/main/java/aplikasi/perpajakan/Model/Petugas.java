@@ -1,5 +1,6 @@
 package aplikasi.perpajakan.Model;
 
+import java.util.Locale;
 import java.util.Objects;
 
 public class Petugas {
@@ -62,7 +63,7 @@ public class Petugas {
                     "Kode Nip Tidak Boleh Kosong, Hanya Boleh Huruf Dan Angka Maksimal 25 Karakter!");
         }
 
-        this.kodeNip = kodeNip.trim();
+        this.kodeNip = kodeNip.trim().toUpperCase(Locale.ROOT);
     }
 
     public void setNamaPetugas(String namaPetugas) {

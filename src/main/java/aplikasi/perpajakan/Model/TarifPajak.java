@@ -3,6 +3,7 @@ package aplikasi.perpajakan.Model;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Year;
+import java.util.Objects;
 
 public class TarifPajak {
     private int idTarif;
@@ -240,7 +241,7 @@ public class TarifPajak {
 
     @Override
     public String toString() {
-        return namaTarif + " -  Kepemilikan Ke " + kepemilikanKe + " - " + tahunBerlaku;
+        return namaTarif + " - Kepemilikan Ke " + kepemilikanKe + " - " + tahunBerlaku;
     }
 
     @Override
@@ -249,13 +250,14 @@ public class TarifPajak {
             return true;
         if (!(o instanceof TarifPajak other))
             return false;
-        if (idTarif == 0 || other.idTarif == 0)
-            return false;
-        return idTarif == other.idTarif;
+        return kepemilikanKe == other.kepemilikanKe
+                && tahunBerlaku == other.tahunBerlaku
+                && Objects.equals(kodeJenis, other.kodeJenis)
+                && Objects.equals(kodeJk, other.kodeJk);
     }
 
     @Override
     public int hashCode() {
-        return idTarif == 0 ? System.identityHashCode(this) : Integer.hashCode(idTarif);
+        return Objects.hash(kodeJenis, kodeJk, kepemilikanKe, tahunBerlaku);
     }
 }

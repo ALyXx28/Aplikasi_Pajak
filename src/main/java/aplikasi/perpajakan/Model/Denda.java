@@ -150,6 +150,7 @@ public class Denda {
 
     @Override
     public int hashCode() {
-        return idDenda == 0 ? System.identityHashCode(this) : Integer.hashCode(idDenda);
+        // Tetap konstan agar hashCode tidak berubah setelah idDenda diisi AUTO_INCREMENT
+        return getClass().hashCode();
     }
 }

@@ -17,8 +17,8 @@ public interface JenisKendaraanDao {
     JenisKendaraan findByKodeJk(String kodeJk) throws SQLException;
 
     
-    boolean update(JenisKendaraan jenisKendaraan) throws SQLException;
+    void update(JenisKendaraan jenisKendaraan) throws SQLException;
 
     
-    boolean delete(String kodeJk) throws SQLException;
+    void delete(String kodeJk) throws SQLException;
 }

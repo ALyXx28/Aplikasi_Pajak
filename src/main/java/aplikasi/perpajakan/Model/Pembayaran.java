@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.Locale;
 import java.util.Objects;
 
 public class Pembayaran {
@@ -87,7 +88,7 @@ public class Pembayaran {
                     "Kode Pembayaran Hanya Boleh Huruf Atau Angka Maksimal 35 Karakter!");
         }
 
-        this.kodePembayaran = nilai;
+        this.kodePembayaran = nilai.toUpperCase(Locale.ROOT);
     }
 
     public void setNomorTagihan(Tagihan nomorTagihan) {
@@ -152,7 +153,7 @@ public class Pembayaran {
 
         String nilai = nomorReferensiBank.trim();
 
-        if (nilai.trim().length() > 60) {
+        if (nilai.length() > 60) {
             throw new IllegalArgumentException("Nomor Referensi Bank Maksimal 60 Karakter!");
         }
 

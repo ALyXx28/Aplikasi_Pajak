@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.Year;
+import java.util.Locale;
 import java.util.Objects;
 
 public class Tagihan {
@@ -22,18 +23,24 @@ public class Tagihan {
     private BigDecimal totalTagihan;
     private String statusTagihan;
 
-    // Untuk Input Data Baru Di Database
+    // Untuk Input Data Baru Di Database (tanggal terbit otomatis hari ini)
     public Tagihan(String nomorTagihan, ObjekPajak noPolisi, TarifPajak idTarif,
             LocalDate tanggalJatuhTempo, BigDecimal nilaiNjkb, BigDecimal pkb,
+            BigDecimal totalTagihan) {
+        this(nomorTagihan, noPolisi, idTarif, LocalDate.now(), tanggalJatuhTempo, nilaiNjkb, pkb, totalTagihan);
+    }
+
+    // Untuk Input Data Baru Di Database (termasuk tagihan dengan jatuh tempo lampau)
+    public Tagihan(String nomorTagihan, ObjekPajak noPolisi, TarifPajak idTarif,
+            LocalDate tanggalTerbit, LocalDate tanggalJatuhTempo, BigDecimal nilaiNjkb, BigDecimal pkb,
             BigDecimal totalTagihan) {
         setNomorTagihan(nomorTagihan);
         setNoPolisi(noPolisi);
         setIdTarif(idTarif);
-        setTanggalTerbitSekarang();
-        setTanggalJatuhTempo(tanggalJatuhTempo);
+        setPeriode(tanggalTerbit, tanggalJatuhTempo);
         setTahunPajakSekarang(tanggalJatuhTempo);
         setNilaiNjkb(nilaiNjkb);
-        setBobot(new BigDecimal(1.000));
+        setBobot(idTarif.getKodeJk().getBobot());
         setPkb(pkb);
         setSwdkllj(idTarif.getNominalSwdkllj());
         setBiayaAdmin(idTarif.getBiayaAdmin());
@@ -131,7 +138,7 @@ public class Tagihan {
                     "Nomor Tagihan Hanya Boleh Huruf Atau Angka Maksimal 35 Karakter!");
         }
 
-        this.nomorTagihan = nilai;
+        this.nomorTagihan = nilai.toUpperCase(Locale.ROOT);
     }
 
     public void setNoPolisi(ObjekPajak noPolisi) {
@@ -159,7 +166,34 @@ public class Tagihan {
     }
 
     public void setTahunPajakSekarang(LocalDate tanggalJatuhTempo) {
+        if (tanggalJatuhTempo == null) {
+            throw new IllegalArgumentException("Tanggal Jatuh Tempo Tidak Boleh Kosong!");
+        }
+
         setTahunPajak((short) tanggalJatuhTempo.getYear());
+    }
+
+    public void setPeriode(LocalDate tanggalTerbit, LocalDate tanggalJatuhTempo) {
+        if (tanggalTerbit == null) {
+            throw new IllegalArgumentException("Tanggal Terbit Tidak Boleh Kosong!");
+        }
+        if (tanggalJatuhTempo == null) {
+            throw new IllegalArgumentException("Tanggal Jatuh Tempo Tidak Boleh Kosong!");
+        }
+        if (tanggalJatuhTempo.isBefore(tanggalTerbit)) {
+            throw new IllegalArgumentException("Tanggal Jatuh Tempo Tidak Boleh Sebelum Tanggal Terbit!");
+        }
+
+        this.tanggalTerbit = tanggalTerbit;
+        this.tanggalJatuhTempo = tanggalJatuhTempo;
+    }
+
+    public BigDecimal hitungTotalTagihan() {
+        return pkb.add(swdkllj).add(biayaAdmin).add(totalDenda).setScale(2, RoundingMode.UNNECESSARY);
+    }
+
+    public boolean isTotalTagihanSesuai() {
+        return totalTagihan.compareTo(hitungTotalTagihan()) == 0;
     }
 
     public void setTanggalTerbit(LocalDate tanggalTerbit) {

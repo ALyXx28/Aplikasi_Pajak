@@ -11,11 +11,15 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class JenisKendaraanDaoImpl implements JenisKendaraanDao {
 
     @Override
     public void insert(JenisKendaraan jenisKendaraan) throws SQLException {
+        if (jenisKendaraan == null) {
+            throw new IllegalArgumentException("Jenis kendaraan tidak boleh kosong!");
+        }
 
         String sql = """
                     INSERT INTO jenis_kendaraan
@@ -67,7 +71,11 @@ public class JenisKendaraanDaoImpl implements JenisKendaraanDao {
 
     @Override
     public JenisKendaraan findByKodeJk(String kodeJk) throws SQLException {
+        if (kodeJk == null || kodeJk.isBlank()) {
+            throw new IllegalArgumentException("Kode jenis kendaraan tidak boleh kosong!");
+        }
 
+        String kode = kodeJk.trim().toUpperCase(Locale.ROOT);
         String sql = """
                     SELECT kode_jk, nama_jk, bobot, status_aktif
                     FROM jenis_kendaraan
@@ -77,7 +85,7 @@ public class JenisKendaraanDaoImpl implements JenisKendaraanDao {
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, kodeJk);
+            ps.setString(1, kode);
 
             try (ResultSet rs = ps.executeQuery()) {
 
@@ -96,7 +104,10 @@ public class JenisKendaraanDaoImpl implements JenisKendaraanDao {
     }
 
     @Override
-    public boolean update(JenisKendaraan jenisKendaraan) throws SQLException {
+    public void update(JenisKendaraan jenisKendaraan) throws SQLException {
+        if (jenisKendaraan == null) {
+            throw new IllegalArgumentException("Jenis kendaraan tidak boleh kosong!");
+        }
 
         String sql = """
                     UPDATE jenis_kendaraan
@@ -114,13 +125,20 @@ public class JenisKendaraanDaoImpl implements JenisKendaraanDao {
             ps.setByte(3, jenisKendaraan.getStatusAktif());
             ps.setString(4, jenisKendaraan.getKodeJk());
 
-            return ps.executeUpdate() > 0;
+            if (ps.executeUpdate() == 0) {
+                throw new SQLException(
+                        "Jenis kendaraan dengan kode " + jenisKendaraan.getKodeJk() + " tidak ditemukan");
+            }
         }
     }
 
     @Override
-    public boolean delete(String kodeJk) throws SQLException {
+    public void delete(String kodeJk) throws SQLException {
+        if (kodeJk == null || kodeJk.isBlank()) {
+            throw new IllegalArgumentException("Kode jenis kendaraan tidak boleh kosong!");
+        }
 
+        String kode = kodeJk.trim().toUpperCase(Locale.ROOT);
         String sql = """
                     DELETE FROM jenis_kendaraan
                     WHERE kode_jk = ?
@@ -129,9 +147,11 @@ public class JenisKendaraanDaoImpl implements JenisKendaraanDao {
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, kodeJk);
+            ps.setString(1, kode);
 
-            return ps.executeUpdate() > 0;
+            if (ps.executeUpdate() == 0) {
+                throw new SQLException("Jenis kendaraan dengan kode " + kode + " tidak ditemukan");
+            }
         }
     }
 }

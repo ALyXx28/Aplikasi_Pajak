@@ -1,5 +1,6 @@
 package aplikasi.perpajakan.Model;
 
+import java.util.Locale;
 import java.util.Objects;
 
 public class Wilayah {
@@ -51,7 +52,7 @@ public class Wilayah {
             throw new IllegalArgumentException("Kode Wilayah Hanya Boleh Huruf Atau Angka Maksimal 20 Karakter!");
         }
 
-        this.kodeWilayah = nilai;
+        this.kodeWilayah = nilai.toUpperCase(Locale.ROOT);
     }
 
     public void setNamaSamsat(String namaSamsat) {

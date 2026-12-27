@@ -6,6 +6,7 @@ module aplikasi.perpajakan {
 
     opens aplikasi.perpajakan to javafx.fxml;
     opens aplikasi.perpajakan.Controller to javafx.fxml;
+    opens aplikasi.perpajakan.Model to javafx.base;
 
     exports aplikasi.perpajakan;
 }

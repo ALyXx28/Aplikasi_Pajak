@@ -3,6 +3,8 @@ package aplikasi.perpajakan.Model;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Year;
+import java.util.Locale;
+import java.util.Objects;
 
 public class Njkb {
     private int idNjkb;
@@ -167,11 +169,13 @@ public class Njkb {
             return true;
         if (!(o instanceof Njkb other))
             return false;
-        return idNjkb != 0 && idNjkb == other.idNjkb;
+        return tahunPembuatan == other.tahunPembuatan
+                && Objects.equals(merek.toLowerCase(Locale.ROOT), other.merek.toLowerCase(Locale.ROOT))
+                && Objects.equals(tipe.toLowerCase(Locale.ROOT), other.tipe.toLowerCase(Locale.ROOT));
     }
 
     @Override
     public int hashCode() {
-        return getClass().hashCode();
+        return Objects.hash(merek.toLowerCase(Locale.ROOT), tipe.toLowerCase(Locale.ROOT), tahunPembuatan);
     }
 }

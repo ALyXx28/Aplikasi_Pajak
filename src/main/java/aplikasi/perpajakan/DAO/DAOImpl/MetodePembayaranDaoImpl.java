@@ -8,6 +8,7 @@ import aplikasi.perpajakan.Model.MetodePembayaran;
 import java.sql.*;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class MetodePembayaranDaoImpl implements MetodePembayaranDao {
 
@@ -69,6 +70,7 @@ public class MetodePembayaranDaoImpl implements MetodePembayaranDao {
                     "Kode metode tidak boleh kosong!");
         }
 
+        String kode = kodeMetode.trim().toUpperCase(Locale.ROOT);
         String sql = """
                 SELECT kode_metode, nama_metode, keterangan,
                 status_aktif FROM metode_pembayaran
@@ -78,7 +80,7 @@ public class MetodePembayaranDaoImpl implements MetodePembayaranDao {
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, kodeMetode);
+            ps.setString(1, kode);
 
             try (ResultSet rs = ps.executeQuery()) {
 
@@ -125,7 +127,12 @@ public class MetodePembayaranDaoImpl implements MetodePembayaranDao {
 
     @Override
     public void delete(String kodeMetode) throws SQLException {
+        if (kodeMetode == null || kodeMetode.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Kode metode tidak boleh kosong!");
+        }
 
+        String kode = kodeMetode.trim().toUpperCase(Locale.ROOT);
         String sql = """
                 DELETE FROM metode_pembayaran
                         WHERE kode_metode = ?
@@ -134,14 +141,14 @@ public class MetodePembayaranDaoImpl implements MetodePembayaranDao {
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, kodeMetode);
+            ps.setString(1, kode);
 
             int nilai = ps.executeUpdate();
 
             if (nilai == 0) {
                 throw new SQLException(
                         "Metode pembayaran dengan kode "
-                                + kodeMetode
+                                + kode
                                 + " tidak ditemukan");
             }
         }

@@ -1,5 +1,6 @@
 package aplikasi.perpajakan.Model;
 
+import java.util.Locale;
 import java.util.Objects;
 
 public class JenisPajak {
@@ -49,7 +50,7 @@ public class JenisPajak {
             throw new IllegalArgumentException("Kode Jenis Hanya Huruf Atau Angka Maksimal 15 Karakter!");
         }
 
-        this.kodeJenis = kodeJenis.trim();
+        this.kodeJenis = kodeJenis.trim().toUpperCase(Locale.ROOT);
     }
 
     public void setNamaJp(String namaJp) {

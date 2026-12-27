@@ -11,7 +11,7 @@ public interface WajibPajakDao {
 
     List<WajibPajak> findAll() throws SQLException;
 
-    WajibPajak findBynpwp(String npwp) throws SQLException;
+    WajibPajak findByNpwpNik(String npwpNik) throws SQLException;
 
     void update(WajibPajak wp) throws SQLException;
 

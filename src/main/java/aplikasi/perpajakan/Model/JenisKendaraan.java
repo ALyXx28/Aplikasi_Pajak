@@ -2,6 +2,7 @@ package aplikasi.perpajakan.Model;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.Locale;
 import java.util.Objects;
 
 public class JenisKendaraan {
@@ -14,7 +15,7 @@ public class JenisKendaraan {
     public JenisKendaraan(String kodeJk, String namaJk) {
         setKodeJk(kodeJk);
         setNamaJk(namaJk);
-        setBobot(new BigDecimal(1.000));
+        setBobot(new BigDecimal("1.000"));
         setStatusAktif((byte) 1);
     }
 
@@ -51,7 +52,7 @@ public class JenisKendaraan {
             throw new IllegalArgumentException("Kode Jk Hanya Huruf Atau Angka Maksimal 15 Karakter!");
         }
 
-        this.kodeJk = kodeJk.trim();
+        this.kodeJk = kodeJk.trim().toUpperCase(Locale.ROOT);
     }
 
     public void setNamaJk(String namaJk) {

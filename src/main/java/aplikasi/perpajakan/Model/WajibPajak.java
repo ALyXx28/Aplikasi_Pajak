@@ -102,7 +102,7 @@ public class WajibPajak {
 
         if (!nilai.equals("PERORANGAN") && !nilai.equals("BADAN")
                 && !nilai.equals("INSTANSI_PEMERINTAH")) {
-            throw new IllegalArgumentException("Jenis Wp Hanya Boleh PERORANGAN, BADAN Atau INSTANSI PEMERINTAH!");
+            throw new IllegalArgumentException("Jenis Wp Hanya Boleh PERORANGAN, BADAN Atau INSTANSI_PEMERINTAH!");
         }
 
         this.jenisWp = nilai;

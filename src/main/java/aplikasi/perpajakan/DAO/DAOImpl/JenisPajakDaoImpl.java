@@ -7,6 +7,7 @@ import aplikasi.perpajakan.Model.JenisPajak;
 import java.sql.*;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class JenisPajakDaoImpl implements JenisPajakDao {
     @Override
@@ -46,15 +47,16 @@ public class JenisPajakDaoImpl implements JenisPajakDao {
     }
 
     @Override
-    public JenisPajak findByKodeJenis(String kode_jenis) throws SQLException {
-        if (kode_jenis == null || kode_jenis.isBlank()) {
+    public JenisPajak findByKodeJenis(String kodeJenis) throws SQLException {
+        if (kodeJenis == null || kodeJenis.isBlank()) {
             throw new IllegalArgumentException("Kode jenis tidak boleh kosong!");
         }
+        String kode = kodeJenis.trim().toUpperCase(Locale.ROOT);
         String sql = """
                 SELECT kode_jenis, nama_jp, deskripsi, status_aktif FROM jenis_pajak WHERE kode_jenis = ?""";
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, kode_jenis.trim());
+            ps.setString(1, kode);
             try (ResultSet rd = ps.executeQuery()) {
                 if (rd.next()) {
                     return buatJenisPajak(rd);
@@ -87,21 +89,22 @@ public class JenisPajakDaoImpl implements JenisPajakDao {
     }
 
     @Override
-    public void delete(String kode_jenis) throws SQLException {
-        if (kode_jenis == null || kode_jenis.isBlank()) {
+    public void delete(String kodeJenis) throws SQLException {
+        if (kodeJenis == null || kodeJenis.isBlank()) {
             throw new IllegalArgumentException("Kode jenis tidak boleh kosong!");
         }
+        String kode = kodeJenis.trim().toUpperCase(Locale.ROOT);
         String sql = """
                 DELETE FROM jenis_pajak WHERE kode_jenis = ?
                 """;
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, kode_jenis.trim());
+            ps.setString(1, kode);
 
             int nilai = ps.executeUpdate();
 
             if (nilai == 0) {
-                throw new SQLException("jenis pajak dengan kode jenis " + kode_jenis.trim() + " tidak ditemukan");
+                throw new SQLException("jenis pajak dengan kode jenis " + kode + " tidak ditemukan");
             }
         }
     }

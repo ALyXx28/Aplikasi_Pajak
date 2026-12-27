@@ -21,12 +21,12 @@ public class Session {
     }
 
     public static boolean punyaRole(String... roles) {
-        if (petugas == null) {
+        if (petugas == null || roles == null) {
             return false;
         }
 
         for (String role : roles) {
-            if (petugas.getRole().equals(role)) {
+            if (role != null && petugas.getRole().equalsIgnoreCase(role.trim())) {
                 return true;
             }
         }

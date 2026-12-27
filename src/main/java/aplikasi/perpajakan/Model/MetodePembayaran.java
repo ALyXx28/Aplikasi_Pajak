@@ -1,5 +1,6 @@
 package aplikasi.perpajakan.Model;
 
+import java.util.Locale;
 import java.util.Objects;
 
 public class MetodePembayaran {
@@ -49,7 +50,7 @@ public class MetodePembayaran {
             throw new IllegalArgumentException("Kode Metode Hanya Huruf Atau Angka Maksimal 15 Karakter!");
         }
 
-        this.kodeMetode = kodeMetode.trim();
+        this.kodeMetode = kodeMetode.trim().toUpperCase(Locale.ROOT);
     }
 
     public void setNamaMetode(String namaMetode) {

@@ -1,5 +1,6 @@
 package aplikasi.perpajakan.Model;
 
+import java.util.Locale;
 import java.util.Objects;
 
 public class ObjekPajak {
@@ -7,7 +8,7 @@ public class ObjekPajak {
     private WajibPajak npwpNik;
     private JenisPajak kodeJenis;
     private Wilayah kodeWilayah;
-    private Njkb Idnjkb;
+    private Njkb idNjkb;
     private String noRangka;
     private String noMesin;
     private String warna;
@@ -15,28 +16,28 @@ public class ObjekPajak {
     private String statusObjek;
 
     // Untuk Input Data Baru Di Database
-    public ObjekPajak(String noPolisi, WajibPajak npwpNik, JenisPajak kodeJenis, Wilayah kodeWilayah, Njkb Idnjkb,
+    public ObjekPajak(String noPolisi, WajibPajak npwpNik, JenisPajak kodeJenis, Wilayah kodeWilayah, Njkb idNjkb,
             String noRangka, String noMesin, String warna) {
         setNoPolisi(noPolisi);
-        setNpwpNik(npwpNik);
-        setKodeJenis(kodeJenis);
-        setKodeWilayah(kodeWilayah);
-        setIdNjkb(Idnjkb);
+        setWajibPajak(npwpNik);
+        setJenisPajak(kodeJenis);
+        setWilayah(kodeWilayah);
+        setNjkb(idNjkb);
         setNoRangka(noRangka);
         setNoMesin(noMesin);
         setWarna(warna);
-        setKepemilikanKe((byte) 1);
+        setKepemilikanKe(1);
         setStatusObjek("AKTIF");
     }
 
     // Untuk Membaca Data Lama Dan Baru Di Database
-    public ObjekPajak(String noPolisi, WajibPajak npwpNik, JenisPajak kodeJenis, Wilayah kodeWilayah, Njkb Idnjkb,
+    public ObjekPajak(String noPolisi, WajibPajak npwpNik, JenisPajak kodeJenis, Wilayah kodeWilayah, Njkb idNjkb,
             String noRangka, String noMesin, String warna, int kepemilikanKe, String statusObjek) {
         setNoPolisi(noPolisi);
-        setNpwpNik(npwpNik);
-        setKodeJenis(kodeJenis);
-        setKodeWilayah(kodeWilayah);
-        setIdNjkb(Idnjkb);
+        setWajibPajak(npwpNik);
+        setJenisPajak(kodeJenis);
+        setWilayah(kodeWilayah);
+        setNjkb(idNjkb);
         setNoRangka(noRangka);
         setNoMesin(noMesin);
         setWarna(warna);
@@ -61,7 +62,7 @@ public class ObjekPajak {
     }
 
     public Njkb getNjkb() {
-        return Idnjkb;
+        return idNjkb;
     }
 
     public String getNoRangka() {
@@ -97,10 +98,10 @@ public class ObjekPajak {
                     "No Polisi Tidak Boleh Kosong, Hanya Boleh Huruf Atau Angka Maksimal 12 Karakter!");
         }
 
-        this.noPolisi = nilai;
+        this.noPolisi = nilai.toUpperCase(Locale.ROOT);
     }
 
-    public void setNpwpNik(WajibPajak npwpNik) {
+    public void setWajibPajak(WajibPajak npwpNik) {
         if (npwpNik == null) {
             throw new IllegalArgumentException("Npwp Nik Tidak Boleh Kosong!");
         }
@@ -108,14 +109,14 @@ public class ObjekPajak {
         this.npwpNik = npwpNik;
     }
 
-    public void setKodeJenis(JenisPajak kodeJenis) {
+    public void setJenisPajak(JenisPajak kodeJenis) {
         if (kodeJenis == null) {
             throw new IllegalArgumentException("Kode Jenis Tidak Boleh Kosong!");
         }
         this.kodeJenis = kodeJenis;
     }
 
-    public void setKodeWilayah(Wilayah kodeWilayah) {
+    public void setWilayah(Wilayah kodeWilayah) {
         if (kodeWilayah == null) {
             throw new IllegalArgumentException("Kode Wilayah Tidak Boleh Kosong!");
         }
@@ -123,12 +124,12 @@ public class ObjekPajak {
         this.kodeWilayah = kodeWilayah;
     }
 
-    public void setIdNjkb(Njkb idNjkb) {
+    public void setNjkb(Njkb idNjkb) {
         if (idNjkb == null) {
             throw new IllegalArgumentException("Id Njkb Tidak Boleh Kosong!");
         }
 
-        this.Idnjkb = idNjkb;
+        this.idNjkb = idNjkb;
     }
 
     public void setNoRangka(String noRangka) {
@@ -137,7 +138,7 @@ public class ObjekPajak {
                     "No Rangka Tidak Boleh Kosong, Hanya Boleh Huruf Dan Angka Maksimal 30 Karakter!");
         }
 
-        this.noRangka = noRangka.trim();
+        this.noRangka = noRangka.trim().toUpperCase(Locale.ROOT);
     }
 
     public void setNoMesin(String noMesin) {
@@ -146,7 +147,7 @@ public class ObjekPajak {
                     "No Mesin Tidak Boleh Kosong, Hanya Boleh Huruf Dan Angka Maksimal 30 Karakter!");
         }
 
-        this.noMesin = noMesin.trim();
+        this.noMesin = noMesin.trim().toUpperCase(Locale.ROOT);
     }
 
     public void setWarna(String warna) {

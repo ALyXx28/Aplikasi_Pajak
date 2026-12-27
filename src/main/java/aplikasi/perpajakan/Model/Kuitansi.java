@@ -2,6 +2,7 @@ package aplikasi.perpajakan.Model;
 
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.Locale;
 import java.util.Objects;
 
 public class Kuitansi {
@@ -18,7 +19,7 @@ public class Kuitansi {
         setTanggalCetakSekarang();
         setKodePembayaran(kodePembayaran);
         setNamaPenyetor(namaPenyetor);
-        setJumlahCetak((byte) 1);
+        setJumlahCetak(1);
     }
 
     // untuk membaca data lama dan baru di database
@@ -62,7 +63,7 @@ public class Kuitansi {
             throw new IllegalArgumentException("Nomor Kuitansi Hanya Boleh Huruf Atau Angka Maksimal 35 Karakter!");
         }
 
-        this.nomorKuitansi = nilai;
+        this.nomorKuitansi = nilai.toUpperCase(Locale.ROOT);
     }
 
     public void setTanggalCetak(LocalDateTime tanggalCetak) {
