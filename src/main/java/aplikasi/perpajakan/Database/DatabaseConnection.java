@@ -38,7 +38,7 @@ public class DatabaseConnection {
                         nama_petugas VARCHAR(100) NOT NULL,
                         username VARCHAR(50) NOT NULL UNIQUE,
                         password VARCHAR(255) NOT NULL,
-                        role ENUM('ADMIN', 'OPERATOR', 'KASIR') NOT NULL,
+                        role ENUM('ADMIN', 'OPERATOR') NOT NULL,
                         status_aktif TINYINT(1) NOT NULL DEFAULT 1
                     )
                     """,
