@@ -1,6 +1,10 @@
 package aplikasi.perpajakan;
 
+import aplikasi.perpajakan.DAO.PetugasDao;
+import aplikasi.perpajakan.DAO.DAOImpl.PetugasDaoImpl;
 import aplikasi.perpajakan.Database.DatabaseConnection;
+import aplikasi.perpajakan.Model.Petugas;
+
 import java.io.IOException;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -21,6 +25,10 @@ public class App extends Application {
     public void init() {
         try {
             DatabaseConnection.initDatabase();
+            PetugasDao petugasDao = new PetugasDaoImpl();
+            if (petugasDao.findAll().isEmpty()) {
+                petugasDao.insert(new Petugas("ADM001", "Administrator", "admin", "admin123", "ADMIN"));
+            }
         } catch (Exception e) {
             e.printStackTrace();
             dbErrorMessage = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
@@ -29,7 +37,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("primary"), 640, 480);
+        scene = new Scene(loadFXML("Login"), 640, 480);
         stage.setTitle("Aplikasi Perpajakan");
         stage.setScene(scene);
         stage.show();
