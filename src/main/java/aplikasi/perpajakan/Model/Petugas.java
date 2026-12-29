@@ -117,7 +117,7 @@ public class Petugas {
         String nilai = role.trim().toUpperCase();
 
         if (!nilai.equals("ADMIN") && !nilai.equals("OPERATOR")) {
-            throw new IllegalArgumentException("Role Hanya Boleh ADMIN DAN OPERATOR!");
+            throw new IllegalArgumentException("Role Hanya Boleh ADMIN Atau OPERATOR!");
         }
 
         this.role = nilai;

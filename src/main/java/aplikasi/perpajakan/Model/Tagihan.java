@@ -23,21 +23,16 @@ public class Tagihan {
     private BigDecimal totalTagihan;
     private String statusTagihan;
 
-    // Untuk Input Data Baru Di Database (tanggal terbit otomatis hari ini)
+    // Untuk Input Data Baru Di Database (termasuk tagihan dengan jatuh tempo
+    // lampau)
     public Tagihan(String nomorTagihan, ObjekPajak noPolisi, TarifPajak idTarif,
             LocalDate tanggalJatuhTempo, BigDecimal nilaiNjkb, BigDecimal pkb,
             BigDecimal totalTagihan) {
-        this(nomorTagihan, noPolisi, idTarif, LocalDate.now(), tanggalJatuhTempo, nilaiNjkb, pkb, totalTagihan);
-    }
 
-    // Untuk Input Data Baru Di Database (termasuk tagihan dengan jatuh tempo lampau)
-    public Tagihan(String nomorTagihan, ObjekPajak noPolisi, TarifPajak idTarif,
-            LocalDate tanggalTerbit, LocalDate tanggalJatuhTempo, BigDecimal nilaiNjkb, BigDecimal pkb,
-            BigDecimal totalTagihan) {
         setNomorTagihan(nomorTagihan);
         setNoPolisi(noPolisi);
         setIdTarif(idTarif);
-        setPeriode(tanggalTerbit, tanggalJatuhTempo);
+        setPeriode(LocalDate.now(), tanggalJatuhTempo);
         setTahunPajakSekarang(tanggalJatuhTempo);
         setNilaiNjkb(nilaiNjkb);
         setBobot(idTarif.getKodeJk().getBobot());
