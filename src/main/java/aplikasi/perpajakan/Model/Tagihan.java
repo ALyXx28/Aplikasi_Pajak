@@ -24,7 +24,7 @@ public class Tagihan {
     private String statusTagihan;
 
     // Untuk Input Data Baru Di Database (termasuk tagihan dengan jatuh tempo
-    // lampau!)
+    // lampau!!!)
     public Tagihan(String nomorTagihan, ObjekPajak noPolisi, TarifPajak idTarif,
             LocalDate tanggalJatuhTempo, BigDecimal nilaiNjkb, BigDecimal pkb,
             BigDecimal totalTagihan) {
@@ -43,7 +43,7 @@ public class Tagihan {
         setStatusTagihan("BELUM_BAYAR");
     }
 
-    // Untuk Membaca Data Lama Dan Baru Di Database!
+    // Untuk Membaca Data Lama Dan Baru Di Database!!!
     public Tagihan(String nomorTagihan, ObjekPajak noPolisi, TarifPajak idTarif, short tahunPajak,
             LocalDate tanggalTerbit, LocalDate tanggalJatuhTempo, BigDecimal nilaiNjkb, BigDecimal bobot,
             BigDecimal pkb, BigDecimal swdkllj, BigDecimal biayaAdmin, BigDecimal totalDenda, BigDecimal totalTagihan,
